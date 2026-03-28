@@ -8,12 +8,354 @@
   },
   "cells": [
     {
+      "id": "cb425014-6f12-4d22-bb1e-dfd508994963",
+      "cell_type": "markdown",
+      "source": "## final vs finally vs finalize\r\n\r\n- final is a keyword\r\n- finally is a block\r\n- finalize is a method ",
+      "metadata": {
+        "language": "markdown",
+        "id": "cb425014-6f12-4d22-bb1e-dfd508994963"
+      }
+    },
+    {
+      "id": "e7024369-64cb-4107-bce2-7a5ba7da6b51",
+      "cell_type": "markdown",
+      "source": "### final keyword",
+      "metadata": {
+        "language": "markdown",
+        "id": "e7024369-64cb-4107-bce2-7a5ba7da6b51"
+      }
+    },
+    {
+      "id": "ec237fa0-013f-496d-b20b-046241110b77",
+      "cell_type": "markdown",
+      "source": "#### final on a field",
+      "metadata": {
+        "language": "markdown",
+        "id": "ec237fa0-013f-496d-b20b-046241110b77"
+      }
+    },
+    {
+      "id": "3774d071-5c19-41d1-875d-e1507f6c5a99",
       "cell_type": "code",
-      "execution_count": null,
-      "outputs": [],
-      "id": "4eef22a0-5eb0-4075-bb85-b7479522c479",
-      "metadata": {},
-      "source": ""
+      "source": "class Employee {\r\n    Long id;\r\n    String name;\r\n    final String company;\r\n\r\n    // Constructor to initialize the final variable\r\n    Employee(String company) {\r\n        this.company = company;\r\n    }\r\n\r\n    public void printEmployee() {\r\n        System.out.println(\"ID: \" + id);\r\n        System.out.println(\"Name: \" + name);\r\n        System.out.println(\"Company: \" + company);\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 10,
+          "success": true
+        }
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 10
+        }
+      ]
+    },
+    {
+      "id": "bc12637b-4649-4791-82b0-c84f3d288552",
+      "cell_type": "code",
+      "source": "Employee emp = new Employee(\"Google\");\r\nemp.id = 123L;\r\nemp.name = \"Anant\";\r\n",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 12,
+          "success": true
+        }
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 12
+        }
+      ]
+    },
+    {
+      "id": "f22bd399-faaa-4842-92f5-3ad11a3b46b4",
+      "cell_type": "code",
+      "source": "try {\r\n    emp.company = \"Microsoft\";\r\n} catch (Exception e) {\r\n    System.out.println(\"Cannot change final variable\");\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 13,
+          "success": false
+        }
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "cannot assign a value to final variable company\n    emp.company = \"Microsoft\";\n    ^---------^\n"
+          },
+          "metadata": {},
+          "execution_count": 13
+        }
+      ]
+    },
+    {
+      "id": "b39691f9-05f8-4e00-8657-0116d5eafc9a",
+      "cell_type": "code",
+      "source": "emp.printEmployee();",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 14,
+          "success": true
+        }
+      },
+      "execution_count": 14,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "ID: 123\r\nName: Anant\r\nCompany: Google\r\n"
+          },
+          "metadata": {},
+          "execution_count": 14
+        }
+      ]
+    },
+    {
+      "id": "df24ffcd-4795-484a-854f-5b32103dc28c",
+      "cell_type": "code",
+      "source": "Employee emp = new Employee(\"Microsoft\");\r\nemp.id = 123L;\r\nemp.name = \"Harsh\";\r\nemp.printEmployee();",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 15,
+          "success": true
+        }
+      },
+      "execution_count": 15,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "ID: 123\r\nName: Harsh\r\nCompany: Microsoft\r\n"
+          },
+          "metadata": {},
+          "execution_count": 15
+        }
+      ]
+    },
+    {
+      "id": "2b1081ef-bf0a-4e12-b608-36f1d075b213",
+      "cell_type": "markdown",
+      "source": "#### final on a method",
+      "metadata": {
+        "language": "markdown",
+        "id": "2b1081ef-bf0a-4e12-b608-36f1d075b213"
+      }
+    },
+    {
+      "id": "56d19728-87e2-403f-ae39-df1710d129d0",
+      "cell_type": "code",
+      "source": "class Employee {\r\n    Long id;\r\n    String name;\r\n    String company;\r\n\r\n    public final void printEmployee() {\r\n        System.out.println(\"ID: \" + id);\r\n        System.out.println(\"Name: \" + name);\r\n        System.out.println(\"Company: \" + company);\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 16,
+          "success": true
+        }
+      },
+      "execution_count": 16,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 16
+        }
+      ]
+    },
+    {
+      "id": "1428ed4f-1756-4510-9848-62ba326be197",
+      "cell_type": "code",
+      "source": "class Manager extends Employee {\r\n\r\n    // This will cause a compile-time error because printEmployee is final in Employee class\r\n    @Override\r\n    public void printEmployee() {\r\n        System.out.println(\"This is a manager.\");\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 17,
+          "success": false
+        }
+      },
+      "execution_count": 17,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "constructor Employee in class Employee cannot be applied to given types;\n  required: java.lang.String\n  found:    no arguments\n  reason: actual and formal argument lists differ in length\nclass Manager extends Employee {\n^\nprintEmployee() in Manager cannot override printEmployee() in Employee\n  overridden method is final\n    @Override\n    ^--------...\n"
+          },
+          "metadata": {},
+          "execution_count": 17
+        }
+      ]
+    },
+    {
+      "id": "ec6c47b6-3eba-4f36-8020-3c9a7931e05d",
+      "cell_type": "markdown",
+      "source": "#### final on a class",
+      "metadata": {
+        "language": "markdown",
+        "id": "ec6c47b6-3eba-4f36-8020-3c9a7931e05d"
+      }
+    },
+    {
+      "id": "16fd322c-c88d-489f-8217-500cc3451003",
+      "cell_type": "code",
+      "source": "final class Employee {\r\n    Long id;\r\n    String name;\r\n    String company;\r\n\r\n    public void printEmployee() {\r\n        System.out.println(\"ID: \" + id);\r\n        System.out.println(\"Name: \" + name);\r\n        System.out.println(\"Company: \" + company);\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 19,
+          "success": true
+        }
+      },
+      "execution_count": 19,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 19
+        }
+      ]
+    },
+    {
+      "id": "45e41dd9-ca37-4a9a-84bd-c5aecf30dbb1",
+      "cell_type": "code",
+      "source": "class Manager extends Employee {\r\n    // This will cause a compile-time error because Employee class is final\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 20,
+          "success": false
+        }
+      },
+      "execution_count": 20,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "cannot inherit from final Employee\nclass Manager extends Employee {\n                      ^------^\n"
+          },
+          "metadata": {},
+          "execution_count": 20
+        }
+      ]
+    },
+    {
+      "id": "42ea7c17-8d2d-4cd5-9a8b-ffb2061272e3",
+      "cell_type": "markdown",
+      "source": "### finally\r\n\r\n- finally is a block which is used along with try block.\r\n- try catch is used for exception handling and finally is the block that always gets excecuted.",
+      "metadata": {
+        "language": "markdown",
+        "id": "42ea7c17-8d2d-4cd5-9a8b-ffb2061272e3"
+      }
+    },
+    {
+      "id": "5c3519db-35b5-4fd8-88a7-6700434a8eb6",
+      "cell_type": "code",
+      "source": "public class Maths {\r\n    public int divide(int a, int b) {\r\n        int ans = -1;\r\n        try {\r\n            ans = a / b;\r\n        } catch (ArithmeticException e) {\r\n            System.out.println(\"Cannot divide by zero\");\r\n        } finally {\r\n            System.out.println(\"This block will always be executed\");\r\n        }\r\n        return ans;\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 1,
+          "success": true
+        }
+      },
+      "execution_count": 1,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 1
+        }
+      ]
+    },
+    {
+      "id": "cbb20b57-dafe-48f3-b9ad-e96eaa3f7024",
+      "cell_type": "code",
+      "source": "Maths maths = new Maths();\r\nSystem.out.println(maths.divide(10, 2)); // Output: 5\r\nSystem.out.println(maths.divide(10, 0)); // Output: Cannot divide by zero",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 2,
+          "success": true
+        }
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "This block will always be executed\r\n5\r\nCannot divide by zero\r\nThis block will always be executed\r\n-1\r\n"
+          },
+          "metadata": {},
+          "execution_count": 2
+        }
+      ]
+    },
+    {
+      "id": "aa811b66-f60b-4b75-ab95-a1fdb04b5f1f",
+      "cell_type": "markdown",
+      "source": "## finalize method\r\n\r\n- finalize is the method which is called at the time of Garbage Collection by JVM.\r\n- Garbage Collection is the process where JVM frees up the memory by deleting all the unreferenced objects.",
+      "metadata": {
+        "language": "markdown",
+        "id": "aa811b66-f60b-4b75-ab95-a1fdb04b5f1f"
+      }
+    },
+    {
+      "id": "02190a79-4eff-4af5-b9cd-cfd3e0b80584",
+      "cell_type": "code",
+      "source": "String s = new String(\"Hello\");\r\ns = null; // Now the string object \"Hello\" is eligible for garbage collection\r\n\r\nSystem.gc(); // Suggests the JVM to perform garbage collection",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 3,
+          "success": true
+        }
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 3
+        }
+      ]
+    },
+    {
+      "id": "28a64eae-828b-475d-b8c2-91fc0eacf411",
+      "cell_type": "code",
+      "source": "@Override\r\nprotected void finalize() throws Throwable {\r\n    System.out.println(\"Finalize method called\");\r\n    super.finalize();\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 4,
+          "success": false
+        }
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "finalize() in  cannot override finalize() in java.lang.Object\n  overriding method is static\n@Override\n^--------...\nstatic methods cannot be annotated with @Override\n@Override\n^-------^\nnon-static variable super cannot be referenced from a static context\n    super.finalize();\n    ^---^\nfinalize() in java.lang.Object has been deprecated and marked for removal\n    super.finalize();\n    ^------------^\n"
+          },
+          "metadata": {},
+          "execution_count": 4
+        }
+      ]
     }
   ]
 }
