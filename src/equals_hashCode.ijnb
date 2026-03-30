@@ -8,12 +8,57 @@
   },
   "cells": [
     {
+      "id": "03a7962c-9fba-4bd4-99fe-772bd56b5f4c",
+      "cell_type": "markdown",
+      "source": "## equals() and hashCode()\r\n\r\n### equals()\r\n- They are used to compare if two objects are same or not.\r\n- They are used in Hashing based data structures like HashSet, HashMap and HashTable.\r\n- They are used in String.\r\n- They are used in Java 8 Collections and Stream APIs.\r\n\r\n### hashCode()\r\n- It is a method in Object class.\r\n- It is used to create hash value for a object. Hash means a unique integer value that can be assigned to your object for it's identification.\r\n- As per the contract, whenever you override equals(), you must override hashCode() as well.",
+      "metadata": {
+        "language": "markdown",
+        "id": "03a7962c-9fba-4bd4-99fe-772bd56b5f4c"
+      }
+    },
+    {
+      "id": "7dc45e6e-5987-4e3c-b6a9-1d5ba848aad7",
       "cell_type": "code",
-      "execution_count": null,
-      "outputs": [],
-      "id": "a142ff72-5996-4a4a-8cdb-9ef30ed0be12",
-      "metadata": {},
-      "source": ""
+      "source": "class Employee {\r\n    private int id;\r\n    private String name;\r\n\r\n    public Employee(int id, String name) {\r\n        this.id = id;\r\n        this.name = name;\r\n    }\r\n\r\n    @Override\r\n    public boolean equals(Object obj) {\r\n        if (this == obj) return true; // Check if both references point to the same object\r\n        if (obj == null || getClass() != obj.getClass()) return false; // Check if the object is null or of different class\r\n\r\n        Employee employee = (Employee) obj; // Typecast the object to Employee\r\n\r\n        return id == employee.id && name.equals(employee.name); // Compare id and name for equality\r\n    }\r\n\r\n    @Override\r\n    public int hashCode() {\r\n        return Objects.hash(id, name); // Generate hash code based on id and name\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 4,
+          "success": true
+        }
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 4
+        }
+      ]
+    },
+    {
+      "id": "1d44dd05-53ad-4f7e-8c52-eda6594bfa3d",
+      "cell_type": "code",
+      "source": "Employee e1 = new Employee(1, \"John\");\r\nEmployee e2 = new Employee(1, \"John\");\r\nSystem.out.println(e1.equals(e2)); // Output: true\r\nSystem.out.println(e1.hashCode() == e2.hashCode()); // Output: true\r\n\r\nEmployee e3 = new Employee(2, \"Jane\");\r\nSystem.out.println(e1.equals(e3)); // Output: false\r\nSystem.out.println(e1.hashCode() == e3.hashCode()); // Output: false (",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 5,
+          "success": true
+        }
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "true\r\ntrue\r\nfalse\r\nfalse\r\n"
+          },
+          "metadata": {},
+          "execution_count": 5
+        }
+      ]
     }
   ]
 }

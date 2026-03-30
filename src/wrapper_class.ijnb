@@ -1,0 +1,70 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "faa584d3-74af-4f13-a983-1df63cbee559",
+      "cell_type": "markdown",
+      "source": "### Is Java completely Object Oriented?\r\n\r\nNo. Java is not completerly Object Oriented since it contains primitive data types like byte, short, int, etc. and they are not Objects.",
+      "metadata": {
+        "language": "markdown",
+        "id": "faa584d3-74af-4f13-a983-1df63cbee559"
+      }
+    },
+    {
+      "id": "fcde16cf-ca86-4546-8ec4-45aac3f2b8a4",
+      "cell_type": "markdown",
+      "source": "### Why do we need Wrapper Classes?\r\n\r\n- Some features in Java like Collections, Generics and few method parameters do not accept primitives.\r\n- They have utility methods inside them which we use a lot in our daily coding life.",
+      "metadata": {
+        "language": "markdown",
+        "id": "fcde16cf-ca86-4546-8ec4-45aac3f2b8a4"
+      }
+    },
+    {
+      "id": "4509ed9f-3ba7-4636-a172-86d9c7eaf932",
+      "cell_type": "code",
+      "source": "int a = 10;\r\nInteger b = Integer.valueOf(a); // Boxing: converting primitive int to Integer\r\nInteger c = a; // Auto-boxing: Java automatically converts int to Integer\r\nint d = b.intValue(); // Unboxing: converting Integer back to primitive int\r\nint e = c; // Auto-unboxing: Java automatically converts Integer to int",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "05b26157-db54-4968-9b10-aa0299c4fbc6",
+      "cell_type": "code",
+      "source": "String numberStr = \"123\";\r\nInteger number = Integer.parseInt(numberStr); // Parsing string to Integer number = Integer.valueOf(numberStr); // Parsing string to Integer\r\nint num = Integer.parseInt(numberStr); // Parsing string to int\r\nString str = number.toString(); // Converting Integer to String\r\nString str2 = String.valueOf(number); // Converting Integer to String",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 2,
+          "success": true
+        }
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 2
+        }
+      ]
+    },
+    {
+      "id": "bac7b024-3d06-4f89-8ade-d54919d3e03c",
+      "cell_type": "code",
+      "source": "Integer l1 = 100;\r\nInteger l2 = 100;\r\nSystem.out.println(l1 == l2); // Output: true (Integer values between -128 and 127 are cached by Java)\r\nSystem.out.println(l1.equals(l2)); // Output: true\r\nSystem.out.println(l1.compareTo(l2)); // Output: 0 (both values are equal)\r\nInteger l3 = 128;\r\nSystem.out.println(Integer.max(l1, l3)); // Output: 128\r\nSystem.out.println(Integer.min(l1, l3)); // Output: 100\r\nSystem.out.println(Integer.sum(l1, l3)); // Output: 228\r\nSystem.out.println(Integer.MAX_VALUE); // Output: 2147483647\r\nSystem.out.println(Integer.MIN_VALUE); // Output: -2147483648\r\n",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
