@@ -1,0 +1,328 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "4da0f071-b495-46c4-9302-ce47280ed69c",
+      "cell_type": "markdown",
+      "source": "# Functional Interfaces\r\n\r\nFunctional Interface is an interface tha has exactly 1 abstract method.",
+      "metadata": {
+        "language": "markdown",
+        "id": "4da0f071-b495-46c4-9302-ce47280ed69c"
+      }
+    },
+    {
+      "id": "0722ebde-7d7d-4c90-a195-398ed61f0159",
+      "cell_type": "code",
+      "source": "@FunctionalInterface\r\ninterface Greeting {\r\n    void greet();\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "0722ebde-7d7d-4c90-a195-398ed61f0159",
+        "executionSummary": {
+          "executionOrder": 4,
+          "success": true
+        }
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 4
+        }
+      ]
+    },
+    {
+      "id": "196288c8-16d2-4f62-8775-4d452a1ad64f",
+      "cell_type": "code",
+      "source": "Greeting g1 = () -> {\r\n    IO.println(\"Hello\");\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 5,
+          "success": true
+        }
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 5
+        }
+      ]
+    },
+    {
+      "id": "2fd81033-ff9a-4453-ba5a-6a3f3b3666b9",
+      "cell_type": "code",
+      "source": "g1.greet();",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 6,
+          "success": true
+        }
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Hello\r\n"
+          },
+          "metadata": {},
+          "execution_count": 6
+        }
+      ]
+    },
+    {
+      "id": "10e6fcc7-42e1-43fe-8603-3412314399e4",
+      "cell_type": "markdown",
+      "source": "## Types of Functional Interface",
+      "metadata": {
+        "language": "markdown",
+        "id": "10e6fcc7-42e1-43fe-8603-3412314399e4"
+      }
+    },
+    {
+      "id": "9f421997-ac42-4959-b3ce-7ccac34b6256",
+      "cell_type": "code",
+      "source": "import java.util.function.*;",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 8,
+          "success": true
+        }
+      },
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 8
+        }
+      ]
+    },
+    {
+      "id": "196393b4-9e41-49e6-9e02-a12c57ded67c",
+      "cell_type": "markdown",
+      "source": "### Predicate\r\nPredicate is a pre defined functional interface in Java 8 that takes one argument and returns a boolean value.\r\n\r\nIt is mainly used for condition testing.",
+      "metadata": {
+        "language": "markdown",
+        "id": "196393b4-9e41-49e6-9e02-a12c57ded67c"
+      }
+    },
+    {
+      "id": "2c7a3df9-a71b-42b8-afd0-505949db668b",
+      "cell_type": "code",
+      "source": "Predicate<Integer> p1 = (n) -> n>10; \r\nPredicate<String> p2 = (str) -> str.isBlank();",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 12,
+          "success": true
+        }
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 12
+        }
+      ]
+    },
+    {
+      "id": "3f3dc92f-c084-420e-8ba2-1ce4a284ac96",
+      "cell_type": "code",
+      "source": "IO.println(p1.test(1));\r\nIO.println(p2.test(\"\"));",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 13,
+          "success": true
+        }
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "false\r\ntrue\r\n"
+          },
+          "metadata": {},
+          "execution_count": 13
+        }
+      ]
+    },
+    {
+      "id": "50545f71-4071-45ac-9d5d-365663619ae9",
+      "cell_type": "markdown",
+      "source": "### Function\r\nFunction is a pre defined functional interface in Java 8 that take one input and returns some output.\r\n\r\nIt is used for transforming data.",
+      "metadata": {
+        "language": "markdown",
+        "id": "50545f71-4071-45ac-9d5d-365663619ae9"
+      }
+    },
+    {
+      "id": "59755e0b-a486-4b93-84bc-b21f05b39124",
+      "cell_type": "code",
+      "source": "Function<String, Integer> f1 = (str) -> str.length();\r\n\r\nFunction<Integer, Integer> f2 = (n) -> n*n;",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 16,
+          "success": true
+        }
+      },
+      "execution_count": 16,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 16
+        }
+      ]
+    },
+    {
+      "id": "008407d8-9495-486e-861f-b91b557fb9d8",
+      "cell_type": "code",
+      "source": "IO.println(f1.apply(\"\"));\r\nIO.println(f2.apply(10));",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 17,
+          "success": true
+        }
+      },
+      "execution_count": 17,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "0\r\n100\r\n"
+          },
+          "metadata": {},
+          "execution_count": 17
+        }
+      ]
+    },
+    {
+      "id": "8af17161-f748-4002-85ea-479d5e31b0e9",
+      "cell_type": "markdown",
+      "source": "### Consumer\r\nConsumer is a pre defined functional interface in Java 8 that take one input and returns nothing.\r\n\r\nIt is mainly used to perform any operation where you don't need to perform anything.",
+      "metadata": {
+        "language": "markdown",
+        "id": "8af17161-f748-4002-85ea-479d5e31b0e9"
+      }
+    },
+    {
+      "id": "a49d6360-a808-4e4c-ae5f-babb0c1d6613",
+      "cell_type": "code",
+      "source": "Consumer<String> c1 = (n) -> IO.println(n);\r\nConsumer<Integer> c2 = (n) -> IO.println(n);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 20,
+          "success": true
+        }
+      },
+      "execution_count": 20,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 20
+        }
+      ]
+    },
+    {
+      "id": "57b17ed6-1de8-4852-b708-fb74d39de6b9",
+      "cell_type": "code",
+      "source": "c1.accept(\"ANANT\");\r\nc2.accept(10);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 21,
+          "success": true
+        }
+      },
+      "execution_count": 21,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "ANANT\r\n10\r\n"
+          },
+          "metadata": {},
+          "execution_count": 21
+        }
+      ]
+    },
+    {
+      "id": "0ac4537a-5e4e-45dc-b160-db5cb4d48a71",
+      "cell_type": "markdown",
+      "source": "### Supplier\r\nSupplier is a pre defined functional interface in Java 8 that does not take any argument but returns a value.\r\n\r\nIt is mainly used when you want to generate or supply data.",
+      "metadata": {
+        "language": "markdown",
+        "id": "0ac4537a-5e4e-45dc-b160-db5cb4d48a71"
+      }
+    },
+    {
+      "id": "0f132375-6d66-4386-8b09-6c49ea82d836",
+      "cell_type": "code",
+      "source": "Supplier<String> s1 = () -> \"Anant\";\r\nSupplier<Integer> s2 = () -> (int) (Math.random()*100);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 61,
+          "success": true
+        }
+      },
+      "execution_count": 61,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 61
+        }
+      ]
+    },
+    {
+      "id": "4ddc9066-b483-4936-baf9-e3fb592eac4a",
+      "cell_type": "code",
+      "source": "IO.println(s1.get());\r\nIO.println(s2.get());",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 64,
+          "success": true
+        }
+      },
+      "execution_count": 64,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Anant\r\n41\r\n"
+          },
+          "metadata": {},
+          "execution_count": 64
+        }
+      ]
+    }
+  ]
+}

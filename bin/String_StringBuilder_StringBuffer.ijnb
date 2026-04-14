@@ -1,0 +1,164 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "34eeede1-3160-434e-a34b-c3769c79a568",
+      "cell_type": "markdown",
+      "source": "## Why does Java have three String classes?\r\n\r\n- All of them store text values, but each one behaves differently.\r\n- And those differences dictate which one should be used when.\r\n\r\nNote: \r\n- Mutability indicates if the value is fixed once defined, or if it can still be modified.\r\n- String comparisons, '==', equals(), String immutability etc depends on memory. Heap memory is where Objects are stored.\r\n- In a multithreaded environment, String & StringBuffer will work but StringBuilder will fail",
+      "metadata": {
+        "language": "markdown",
+        "id": "34eeede1-3160-434e-a34b-c3769c79a568"
+      }
+    },
+    {
+      "id": "44515f38-bb32-4448-aae1-92ea045f1617",
+      "cell_type": "markdown",
+      "source": "| | String | StringBuffer | StringBuilder |\r\n| :--- | :--- | :--- | :--- |\r\n| **Mutability** | Immutable | Mutable | Mutable |\r\n| **Memory** | Less Efficient <br> (Heap+String Constant Pool) | Efficient <br> (Heap) | Most Efficient <br> (Heap) |\r\n| **Thread-Safety** | Thread-safe | Thread-safe | Not Thread-safe |",
+      "metadata": {
+        "language": "markdown",
+        "id": "44515f38-bb32-4448-aae1-92ea045f1617"
+      }
+    },
+    {
+      "id": "a6ad220f-13ef-4d46-b492-1e5bc279c252",
+      "cell_type": "markdown",
+      "source": "### Mutability",
+      "metadata": {
+        "language": "markdown",
+        "id": "a6ad220f-13ef-4d46-b492-1e5bc279c252"
+      }
+    },
+    {
+      "id": "91bc31a8-d66a-44e5-b368-e5c30e33fda2",
+      "cell_type": "code",
+      "source": "String s1 = \"Hello\";\r\nString s2 = s1.concat(\" World\"); // This creates a new String object, s1 remains unchanged\r\nStringBuffer sb1 = new StringBuffer(\"Hello\");\r\nsb1.append(\" World\"); // This modifies the original StringBuffer object\r\nStringBuilder sb2 = new StringBuilder(\"Hello\");\r\nsb2.append(\" World\"); // This modifies the original StringBuilder object",
+      "metadata": {
+        "language": "java",
+        "id": "91bc31a8-d66a-44e5-b368-e5c30e33fda2",
+        "executionSummary": {
+          "executionOrder": 4,
+          "success": true
+        }
+      },
+      "execution_count": 4,
+      "outputs": []
+    },
+    {
+      "id": "4a7c5acd-819f-4c12-9151-3ec3d14cdbde",
+      "cell_type": "code",
+      "source": "System.out.println(\"String: \" + s1); // Output: Hello\r\nSystem.out.println(\"StringBuffer: \" + sb1.toString()); // Output: Hello World\r\nSystem.out.println(\"StringBuilder: \" + sb2.toString()); // Output: Hello World\r\nSystem.out.println(\"String: \" + s2); // Output: Hello World",
+      "metadata": {
+        "language": "java",
+        "id": "4a7c5acd-819f-4c12-9151-3ec3d14cdbde",
+        "executionSummary": {
+          "executionOrder": 5,
+          "success": true
+        }
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "String: Hello\r\nStringBuffer: Hello World\r\nStringBuilder: Hello World\r\nString: Hello World\r\n"
+          },
+          "metadata": {},
+          "execution_count": 5
+        }
+      ]
+    },
+    {
+      "id": "ff40c591-284c-4bc9-a629-387ae53433b2",
+      "cell_type": "markdown",
+      "source": "### Memory",
+      "metadata": {
+        "language": "markdown",
+        "id": "ff40c591-284c-4bc9-a629-387ae53433b2"
+      }
+    },
+    {
+      "id": "5004df77-d9a4-4ee5-8141-4b00471bead4",
+      "cell_type": "code",
+      "source": "String s1 = new String(\"Hello\");\r\nString s2 = new String(\"Hello\");\r\n\r\nStringBuffer sb1 = new StringBuffer(\"Hello\");\r\nStringBuffer sb2 = new StringBuffer(\"Hello\");\r\n\r\nStringBuilder sb3 = new StringBuilder(\"Hello\");\r\nStringBuilder sb4 = new StringBuilder(\"Hello\");\r\n\r\nSystem.out.println(\"s1 == s2: \" + (s1 == s2)); // false, different objects\r\nSystem.out.println(\"s1.equals(s2): \" + s1.equals(s2)); // true, same content\r\n\r\nSystem.out.println(\"sb1 == sb2: \" + (sb1 == sb2)); // false, different objects\r\nSystem.out.println(\"sb1.equals(sb2): \" + sb1.equals(sb2)); // false, StringBuffer does not override equals()\r\n\r\nSystem.out.println(\"sb3 == sb4: \" + (sb3 == sb4)); // false, different objects\r\nSystem.out.println(\"sb3.equals(sb4): \" + sb3.equals(sb4)); // false, StringBuilder does not override equals()\r\n\r\nString s1 = \"Hello\";\r\nString s2 = \"Hello\";\r\n\r\nSystem.out.println(\"s1 == s2: \" + (s1 == s2)); // true, same string literal in the pool\r\nSystem.out.println(\"s1.equals(s2): \" + s1.equals(s2)); // true, same content in the pool",
+      "metadata": {
+        "language": "java",
+        "id": "5004df77-d9a4-4ee5-8141-4b00471bead4",
+        "executionSummary": {
+          "executionOrder": 7,
+          "success": true
+        }
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "s1 == s2: false\r\ns1.equals(s2): true\r\nsb1 == sb2: false\r\nsb1.equals(sb2): false\r\nsb3 == sb4: false\r\nsb3.equals(sb4): false\r\ns1 == s2: true\r\ns1.equals(s2): true\r\n"
+          },
+          "metadata": {},
+          "execution_count": 7
+        }
+      ]
+    },
+    {
+      "id": "d7d8b322-a89b-4447-9fe1-6c70e7b4c565",
+      "cell_type": "markdown",
+      "source": "### Thread-Safety",
+      "metadata": {
+        "language": "markdown",
+        "id": "d7d8b322-a89b-4447-9fe1-6c70e7b4c565"
+      }
+    },
+    {
+      "id": "3b459abb-ebf8-4a2f-86b1-7f9ea381059a",
+      "cell_type": "code",
+      "source": "void modifyStringBuilder() throws InterruptedException {\r\n    StringBuilder sb = new StringBuilder();\r\n\r\n    Thread t1 = new Thread(() -> {\r\n        for (int i = 0; i < 1000; i++) {\r\n            sb.append(\"A\");\r\n        }\r\n    });\r\n\r\n    Thread t2 = new Thread(() -> {\r\n        for (int i = 0; i < 1000; i++) {\r\n            sb.append(\"B\");\r\n        }\r\n    });\r\n\r\n    t1.start();\r\n    t2.start();\r\n\r\n    t1.join();\r\n    t2.join();\r\n\r\n    System.out.println(\"StringBuilder length: \" + sb.length()); // May not be 2000 due to concurrency\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "3b459abb-ebf8-4a2f-86b1-7f9ea381059a",
+        "executionSummary": {
+          "executionOrder": 2,
+          "success": true
+        }
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 2
+        }
+      ]
+    },
+    {
+      "id": "5e2b3514-f068-4496-8b8e-5dc410e5d1b6",
+      "cell_type": "code",
+      "source": "modifyStringBuilder()",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 193,
+          "success": true
+        }
+      },
+      "execution_count": 193,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "StringBuilder length: 2000\r\n"
+          },
+          "metadata": {},
+          "execution_count": 193
+        }
+      ]
+    }
+  ]
+}

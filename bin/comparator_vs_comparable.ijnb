@@ -1,0 +1,40 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "5ef67223-9e5d-47ca-8768-8e9293b7ea95",
+      "cell_type": "markdown",
+      "source": "## Comparator vs Comparable\r\n\r\n- Both are interfaces that allow you to define the logic for comparing two objects.\r\n- But both of them have their own distinct way of achieving this.",
+      "metadata": {
+        "language": "markdown",
+        "id": "5ef67223-9e5d-47ca-8768-8e9293b7ea95"
+      }
+    },
+    {
+      "id": "b2ee3a63-fe60-4450-b001-6e69e7aa338b",
+      "cell_type": "code",
+      "source": "class Employee {\r\n    private String name;\r\n    private int id;\r\n    private int age;\r\n\r\n    public Employee(String name, int id, int age) {\r\n        this.name = name;\r\n        this.id = id;\r\n        this.age = age;\r\n    }\r\n\r\n    public String getName() {\r\n        return name;\r\n    }\r\n\r\n    public int getId() {\r\n        return id;\r\n    }\r\n\r\n    public int getAge() {\r\n        return age;\r\n    }\r\n}",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "e90c989a-cc35-484a-b328-4602a34c0f9e",
+      "cell_type": "code",
+      "source": "List<Employee> employees = new ArrayList<>();\r\nemployees.add(new Employee(\"Alice\", 1, 30));\r\nemployees.add(new Employee(\"Bob\", 2, 25));\r\nemployees.add(new Employee(\"Charlie\", 3, 35));\r\nemployees.add(new Employee(\"David\", 4, 28));\r\nemployees.add(new Employee(\"Eve\", 5, 32));",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}

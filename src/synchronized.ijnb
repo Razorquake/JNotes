@@ -1,0 +1,116 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "fab8db8a-70d0-4ab1-88fc-aace598619cf",
+      "cell_type": "markdown",
+      "source": "## synchronized\r\n\r\nThe synchronized keyword is used to enforce thread safety in situations where multiple threads run in parallel. ",
+      "metadata": {
+        "language": "markdown",
+        "id": "fab8db8a-70d0-4ab1-88fc-aace598619cf"
+      }
+    },
+    {
+      "id": "7e9a5a92-1be9-45bd-acc0-472f365f05ad",
+      "cell_type": "markdown",
+      "source": "### Multithreaded Environment\r\n\r\nA multithreaded environment allows you to process several tasks at the same time rather than performing them one by one.",
+      "metadata": {
+        "language": "markdown",
+        "id": "7e9a5a92-1be9-45bd-acc0-472f365f05ad"
+      }
+    },
+    {
+      "id": "a05d52ff-e9e4-4666-89ce-71b6c85e6253",
+      "cell_type": "markdown",
+      "source": "The synchronized keyword provides thread safety by restricting critical section access to a single thread at any moment.",
+      "metadata": {
+        "language": "markdown",
+        "id": "a05d52ff-e9e4-4666-89ce-71b6c85e6253"
+      }
+    },
+    {
+      "id": "4e003441-4420-4709-be8e-9571f842466d",
+      "cell_type": "code",
+      "source": "class Counter {\r\n    private int count;\r\n\r\n    public Counter() {\r\n        this.count = 0;\r\n    }\r\n\r\n    public synchronized void increment() {\r\n        count++;\r\n    }\r\n\r\n    public synchronized void decrement() {\r\n        count--;\r\n    }\r\n\r\n    public synchronized int getCount() {\r\n        return count;\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "4e003441-4420-4709-be8e-9571f842466d",
+        "executionSummary": {
+          "executionOrder": 201,
+          "success": true
+        }
+      },
+      "execution_count": 201,
+      "outputs": []
+    },
+    {
+      "id": "2d957801-7775-4003-9193-eb46a191a958",
+      "cell_type": "code",
+      "source": "Counter counter = new Counter();\r\n\r\nfor (int i = 0; i < 500; i++) {\r\n    counter.increment();\r\n}\r\n\r\nfor (int i = 0; i < 500; i++) {\r\n    counter.increment();\r\n}\r\n\r\nSystem.out.println(\"Count after increments: \" + counter.getCount());",
+      "metadata": {
+        "language": "java",
+        "id": "2d957801-7775-4003-9193-eb46a191a958",
+        "executionSummary": {
+          "executionOrder": 202,
+          "success": true
+        }
+      },
+      "execution_count": 202,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Count after increments: 1000\r\n"
+          },
+          "metadata": {},
+          "execution_count": 202
+        }
+      ]
+    },
+    {
+      "id": "a4f273bf-3a78-4fc6-a94c-142fe94908c4",
+      "cell_type": "code",
+      "source": "void counterThread() {\r\n    Counter counter = new Counter();\r\n\r\n    Thread incrementThread = new Thread(() -> {\r\n        for (int i = 0; i < 50000; i++) {\r\n            counter.increment();\r\n        }\r\n    });\r\n\r\n    Thread decrementThread = new Thread(() -> {\r\n        for (int i = 0; i < 50000; i++) {\r\n            counter.decrement();\r\n        }\r\n    });\r\n\r\n    System.out.println(\"Count before threads: \" + counter.getCount());\r\n    incrementThread.start();\r\n    decrementThread.start();\r\n\r\n    try {\r\n        incrementThread.join();\r\n        decrementThread.join();\r\n    } catch (InterruptedException e) {\r\n        e.printStackTrace();\r\n    }\r\n    System.out.println(\"Count after threads: \" + counter.getCount());\r\n}\r\n",
+      "metadata": {
+        "language": "java",
+        "id": "a4f273bf-3a78-4fc6-a94c-142fe94908c4",
+        "executionSummary": {
+          "executionOrder": 203,
+          "success": true
+        }
+      },
+      "execution_count": 203,
+      "outputs": []
+    },
+    {
+      "id": "b655e5bf-8c4d-4e92-a1ea-e349ae985191",
+      "cell_type": "code",
+      "source": "counterThread();\r\n",
+      "metadata": {
+        "language": "java",
+        "id": "b655e5bf-8c4d-4e92-a1ea-e349ae985191",
+        "executionSummary": {
+          "executionOrder": 210,
+          "success": true
+        }
+      },
+      "execution_count": 210,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Count before threads: 0\r\nCount after threads: 0\r\n"
+          },
+          "metadata": {},
+          "execution_count": 210
+        }
+      ]
+    }
+  ]
+}

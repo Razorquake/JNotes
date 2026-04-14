@@ -1,0 +1,504 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "a6354248-1ca0-4a1f-9ed9-24ab8975d03e",
+      "cell_type": "markdown",
+      "source": "## Stream API",
+      "metadata": {
+        "language": "markdown",
+        "id": "a6354248-1ca0-4a1f-9ed9-24ab8975d03e"
+      }
+    },
+    {
+      "id": "30d60421-e559-4792-86b4-bd9a3a370e73",
+      "cell_type": "markdown",
+      "source": "### What is a Stream\r\n\r\nA Stream is a sequence of elements that supports various operations to process data.\r\n\r\n- It is an Interface.\r\n- It processes Data.\r\n- It has lot of methods.\r\n- It supports functional style programming.\r\n\r\nStream allow you to perform operations like:\r\n- Filter Data\r\n- Transform Data\r\n- Iterate over Data\r\n\r\nNote: \r\n - Stream interface is part of the java.util.stream package.\r\n - Stream cannot be reused once closed.\r\n - Stream can be sequential or paralled.",
+      "metadata": {
+        "language": "markdown",
+        "id": "30d60421-e559-4792-86b4-bd9a3a370e73"
+      }
+    },
+    {
+      "id": "3e288a78-4d00-447e-94c1-73e5a5e75cc7",
+      "cell_type": "markdown",
+      "source": "### What is the difference b/w Collection and Stream?\r\n\r\n| Collection | Stream |\r\n| :--- | :--- |\r\n| Collection is a Parent Interface for various Data Structures like List, Set, Queue, etc. | Stream is an interface that provides methods for data processing in a functional style syntax. |\r\n| A Collection is used to store data. | Stream is used to process data. |\r\n| Collections can be reused. | Streams cannot be reused. |\r\n| Collections can be modified. | Stream cannot modify the original source of data. |\r\n| Collections use external iteration. | Streams uses internal iteration. |\r\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "3e288a78-4d00-447e-94c1-73e5a5e75cc7"
+      }
+    },
+    {
+      "id": "1b83200a-2122-4eda-b1b0-7c4ab3a5d9ba",
+      "cell_type": "markdown",
+      "source": "#### filter()\r\nSelect elements that satisfy a given conditions. It uses a Predicate Interface as an argument.\r\nStream<T> filter(Predicate<? super T> predicate);\r\n\r\n#### map()\r\nTransform each element to another value. It uses a Function Interface as an argument.\r\n<R> Stream<R> map(Function<? super T, ? extends R> mapper);\r\n\r\n#### forEach()\r\nIterate & perform an action on each element. It uses a Consumer Interface as an argument.\r\nvoid forEach(Consumer<? super T> action);",
+      "metadata": {
+        "language": "markdown",
+        "id": "1b83200a-2122-4eda-b1b0-7c4ab3a5d9ba"
+      }
+    },
+    {
+      "id": "70e35032-4965-431f-bb82-37afd0aa7de1",
+      "cell_type": "code",
+      "source": "List<Integer> list = List.of(1, 2, 3, 4, 5, 6);\r\nlist.stream()\r\n    .filter(n -> n%2==0)\r\n    .map(n -> n*n)\r\n    .forEach(System.out::println);",
+      "metadata": {
+        "language": "java",
+        "id": "70e35032-4965-431f-bb82-37afd0aa7de1",
+        "executionSummary": {
+          "executionOrder": 20,
+          "success": true
+        }
+      },
+      "execution_count": 20,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "4\r\n16\r\n36\r\n"
+          },
+          "metadata": {},
+          "execution_count": 20
+        }
+      ]
+    },
+    {
+      "id": "90861fbf-1ccc-4ad2-afc4-7a6b60f4e756",
+      "cell_type": "markdown",
+      "source": "#### What is the difference b/w collect(), Collector and Collectors?\r\n\r\ncollect() is a method in the Stream interface.\r\nCollector is an interface that defines how the collection or accumulation should happen.\r\nCollectors is a utility that provides ready-made implementations of Collector.",
+      "metadata": {
+        "language": "markdown",
+        "id": "90861fbf-1ccc-4ad2-afc4-7a6b60f4e756"
+      }
+    },
+    {
+      "id": "fa046676-a44f-4e51-afe3-829363b70e67",
+      "cell_type": "code",
+      "source": "import java.util.stream.*;",
+      "metadata": {
+        "language": "java",
+        "id": "fa046676-a44f-4e51-afe3-829363b70e67",
+        "executionSummary": {
+          "executionOrder": 2,
+          "success": true
+        }
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 2
+        }
+      ]
+    },
+    {
+      "id": "67a6bd86-a970-49e4-993d-7e7c54eba408",
+      "cell_type": "markdown",
+      "source": "### What is the difference b/w Collectors.partitioningBy() and Collectors.groupingBy()?\r\n\r\npartioningBy() splits the stream into two groups based on a Predicate.\r\n\r\ngroupingBy() splits the stream into multiple groups based on a Classification function.",
+      "metadata": {
+        "language": "markdown",
+        "id": "67a6bd86-a970-49e4-993d-7e7c54eba408"
+      }
+    },
+    {
+      "id": "c3e0e7ea-467f-4051-9237-7d7589de6ebb",
+      "cell_type": "code",
+      "source": "Map<Boolean, List<Integer>> partitioned = list.stream()\r\n                                            .collect(Collectors.partitioningBy(n -> n % 2 == 0));\r\nSystem.out.println(partitioned);",
+      "metadata": {
+        "language": "java",
+        "id": "c3e0e7ea-467f-4051-9237-7d7589de6ebb",
+        "executionSummary": {
+          "executionOrder": 21,
+          "success": true
+        }
+      },
+      "execution_count": 21,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "{false=[1, 3, 5], true=[2, 4, 6]}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 21
+        }
+      ]
+    },
+    {
+      "id": "6005ebeb-e139-4605-b75d-ee26f344fbc7",
+      "cell_type": "code",
+      "source": "List<String> names = List.of(\"Anant\", \"Aarav\", \"Aditya\", \"Chaitanya\", \"Tarun\", \"Rohit\");\r\n\r\nMap<Character, List<String>> grouped = \r\n            names.stream()\r\n                .collect(Collectors.groupingBy(name -> name.charAt(0)));\r\nSystem.out.println(grouped);",
+      "metadata": {
+        "language": "java",
+        "id": "6005ebeb-e139-4605-b75d-ee26f344fbc7",
+        "executionSummary": {
+          "executionOrder": 3,
+          "success": true
+        }
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "{A=[Anant, Aarav, Aditya], R=[Rohit], C=[Chaitanya], T=[Tarun]}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 3
+        }
+      ]
+    },
+    {
+      "id": "adf33ed4-49da-457c-b4d3-8f57d2905dcc",
+      "cell_type": "markdown",
+      "source": "### collect()\r\n\r\ncollect() is a method inside Stream interface which takes all the elements from the stream and transform them into a final result, like a List, Set, or Map.",
+      "metadata": {
+        "language": "markdown",
+        "id": "adf33ed4-49da-457c-b4d3-8f57d2905dcc"
+      }
+    },
+    {
+      "id": "23c3732d-8a53-4647-904d-6bf439567738",
+      "cell_type": "markdown",
+      "source": "### Intermediate Operations\r\n\r\n- They transform or process the data in a stream, but in a stream, but they do not actually produce a result on their own.\r\n- Example: filter(), map(), sorted(), etc.",
+      "metadata": {
+        "language": "markdown",
+        "id": "23c3732d-8a53-4647-904d-6bf439567738"
+      }
+    },
+    {
+      "id": "3ca44e80-12e0-4cc8-84c6-e6395bbca674",
+      "cell_type": "markdown",
+      "source": "### Terminal Operations\r\n\r\n- They trigger the execution of the stream and produce a final result.\r\n- Example: collect(), forEach(), count(), reduce(), etc.",
+      "metadata": {
+        "language": "markdown",
+        "id": "3ca44e80-12e0-4cc8-84c6-e6395bbca674"
+      }
+    },
+    {
+      "id": "b8ea7498-905c-4769-ba2e-8909d7f87d6c",
+      "cell_type": "code",
+      "source": "List<Integer> list = List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);",
+      "metadata": {
+        "language": "java",
+        "id": "b8ea7498-905c-4769-ba2e-8909d7f87d6c",
+        "executionSummary": {
+          "executionOrder": 1,
+          "success": true
+        }
+      },
+      "execution_count": 1,
+      "outputs": []
+    },
+    {
+      "id": "51a3ae83-36a9-4015-8fb2-445142b93f5b",
+      "cell_type": "code",
+      "source": "list.stream()\r\n.filter(num -> num%2==0)// uses a Predicate. Returns a Stream\r\n.map(num -> num*num)// uses a Function. Returns a Stream\r\n.forEach(num -> System.out.println(num));// uses a Consumer. Return void",
+      "metadata": {
+        "language": "java",
+        "id": "51a3ae83-36a9-4015-8fb2-445142b93f5b",
+        "executionSummary": {
+          "executionOrder": 3,
+          "success": true
+        }
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "4\r\n16\r\n36\r\n64\r\n100\r\n"
+          },
+          "metadata": {},
+          "execution_count": 3
+        }
+      ]
+    },
+    {
+      "id": "f0fd7050-4149-4253-a359-eb837f9c22e2",
+      "cell_type": "code",
+      "source": "System.out.println(\r\n    list.stream()\r\n    .filter(num -> num%2==0)// uses a Predicate. Returns a Stream\r\n    .map(num -> num*num)// uses a Function. Returns a Stream\r\n    .count());// returns number of elements",
+      "metadata": {
+        "language": "java",
+        "id": "f0fd7050-4149-4253-a359-eb837f9c22e2",
+        "executionSummary": {
+          "executionOrder": 4,
+          "success": true
+        }
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "5\r\n"
+          },
+          "metadata": {},
+          "execution_count": 4
+        }
+      ]
+    },
+    {
+      "id": "b41e9fb9-a217-4066-87e8-24332c638746",
+      "cell_type": "markdown",
+      "source": "Note:\r\n - Once a Stream is consumed, it cannot be reused. Terminal Operations end the Stream completely.\r\n - Intermediate operations are lazy loaded i.e., they execute only when a terminal operation is added.",
+      "metadata": {
+        "language": "markdown",
+        "id": "b41e9fb9-a217-4066-87e8-24332c638746"
+      }
+    },
+    {
+      "id": "3ca67ac4-d7b2-422e-9f4c-7eb2ea311c06",
+      "cell_type": "markdown",
+      "source": "### findFirst()\r\nIt is a terminal method that returns the Optional of the first element of the stream. It is a short-circuiting operation. Short-circuiting means the operation can end early as soon as the result is determined.\r\n\r\n### findAny()\r\nIt s a terminal method that returns the Optional of any element from the stream.\r\n\r\n### anyMatch()\r\nIt is a terminal method that returns true if any element matches a given condition. It takes a Predicate as an argument.\r\n\r\n### allMatch()\r\nIt is a terminal method that returns true if all elements match a given condition. It takes a Predicate as an argument.\r\n\r\n### noneMatch()\r\nIt is a terminal method that returns true if no elements match a given condition. It takes a Predicate as an argument.\r\n\r\n### sorted()\r\nIt is a intermediate method that returns a Stream with elements sorted. ",
+      "metadata": {
+        "language": "markdown",
+        "id": "3ca67ac4-d7b2-422e-9f4c-7eb2ea311c06"
+      }
+    },
+    {
+      "id": "afe30f81-2f84-4580-b9a1-496344028402",
+      "cell_type": "markdown",
+      "source": "### What is the difference b/w sorted() and Collections.sort()?\r\n\r\n| sorted() | Collections.sort() |\r\n| :--- | :--- |\r\n| It is a method inside Stream Interface. | It is a part of Collections utility class. |\r\n| It does not modify the original List. | It modifies the original List. |\r\n| It is lazy operation. | It is eager operation. |\r\n| It works with Streams. | It works with Collections. |\r\n\r\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "afe30f81-2f84-4580-b9a1-496344028402"
+      }
+    },
+    {
+      "id": "57d4fa8e-f914-4868-a4ed-4915d976aaf8",
+      "cell_type": "markdown",
+      "source": "### Primitive Streams\r\n\r\nStreams generally work with Collections (List<String>, List<Employee>, Set<Integer>, etc)\r\n\r\nJava provides special Streams for primitive types.\r\n\r\nint -> IntStream\r\nlong -> LongStream\r\ndouble -> DoubleStream",
+      "metadata": {
+        "language": "markdown",
+        "id": "57d4fa8e-f914-4868-a4ed-4915d976aaf8"
+      }
+    },
+    {
+      "id": "413a0d87-3df2-4792-8c52-300367c1a23d",
+      "cell_type": "code",
+      "source": "IntStream intStream = IntStream.range(1, 5);\r\nOptionalDouble avg = intStream.average();",
+      "metadata": {
+        "language": "java",
+        "id": "413a0d87-3df2-4792-8c52-300367c1a23d",
+        "executionSummary": {
+          "executionOrder": 9,
+          "success": true
+        }
+      },
+      "execution_count": 9,
+      "outputs": []
+    },
+    {
+      "id": "a96ffef2-1ba1-42a6-9977-e035ec7fee59",
+      "cell_type": "code",
+      "source": "IO.println(avg.getAsDouble());",
+      "metadata": {
+        "language": "java",
+        "id": "a96ffef2-1ba1-42a6-9977-e035ec7fee59",
+        "executionSummary": {
+          "executionOrder": 14,
+          "success": true
+        }
+      },
+      "execution_count": 14,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "2.5\r\n"
+          },
+          "metadata": {},
+          "execution_count": 14
+        }
+      ]
+    },
+    {
+      "id": "aa1e4132-c3e4-4942-93b5-d01cffa18351",
+      "cell_type": "code",
+      "source": "IntStream intStream = IntStream.range(1, 5);\r\nint sum = intStream.sum();\r\nIO.println(sum);",
+      "metadata": {
+        "language": "java",
+        "id": "aa1e4132-c3e4-4942-93b5-d01cffa18351",
+        "executionSummary": {
+          "executionOrder": 13,
+          "success": true
+        }
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "10\r\n"
+          },
+          "metadata": {},
+          "execution_count": 13
+        }
+      ]
+    },
+    {
+      "id": "21f5ba63-1cbc-4dd6-afd1-b256eaeb42ee",
+      "cell_type": "code",
+      "source": "DoubleStream doubleStream = DoubleStream.of(2.3, 4.55, 7);\r\nIO.println(doubleStream.average().getAsDouble());",
+      "metadata": {
+        "language": "java",
+        "id": "21f5ba63-1cbc-4dd6-afd1-b256eaeb42ee",
+        "executionSummary": {
+          "executionOrder": 16,
+          "success": true
+        }
+      },
+      "execution_count": 16,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "4.616666666666666\r\n"
+          },
+          "metadata": {},
+          "execution_count": 16
+        }
+      ]
+    },
+    {
+      "id": "b1486b02-0199-4535-b7c5-0bc12e24d1d6",
+      "cell_type": "markdown",
+      "source": "### parallelStream()\r\n\r\nIt allows the Stream to process elements in parallel making the processing faster. It uses ForkJoinPool.commonPool(). ForkJoinPool.commonPool is a shared thread pool provided by Java's Fork/Join framework, designed for parallel tasks. We can preserve encounter order even in the parallel stream by using forEachOrdered().",
+      "metadata": {
+        "language": "markdown",
+        "id": "b1486b02-0199-4535-b7c5-0bc12e24d1d6"
+      }
+    },
+    {
+      "id": "ab941e03-0f04-42ab-81d0-b06dc4e3b250",
+      "cell_type": "code",
+      "source": "\r\nnames.parallelStream()\r\n.filter(str -> str.startsWith(\"A\"))\r\n.forEach(str -> System.out.println(str));",
+      "metadata": {
+        "language": "java",
+        "id": "ab941e03-0f04-42ab-81d0-b06dc4e3b250",
+        "executionSummary": {
+          "executionOrder": 18,
+          "success": true
+        }
+      },
+      "execution_count": 18,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Aditya\r\nAarav\r\nAnant\r\n"
+          },
+          "metadata": {},
+          "execution_count": 18
+        }
+      ]
+    },
+    {
+      "id": "bc4c5f30-d445-4254-877d-bae0edc849f4",
+      "cell_type": "markdown",
+      "source": "### What is the difference map() and flatMap()?\r\n\r\nmap() is used to perform each element into another form. It takes one element and returns one element. map() keeps the structure.\r\n\r\nflatMap() is used when each element can produce multiple elements and it flattens them into a single stream. flatMap() removes the nesting.",
+      "metadata": {
+        "language": "markdown",
+        "id": "bc4c5f30-d445-4254-877d-bae0edc849f4"
+      }
+    },
+    {
+      "id": "189efe68-f03a-4a81-91f9-2de3535a3176",
+      "cell_type": "code",
+      "source": "List<List<String>> names = List.of(\r\n    List.of(\"Alice\", \"Bod\"),\r\n    List.of(\"Charlie\", \"David\")\r\n);\r\nList<String> flat = names.stream()\r\n                        .flatMap(list -> list.stream())\r\n                        .collect(Collectors.toList());\r\n\r\nSystem.out.println(flat);\r\n\r\nList<Stream<String>> result = names.stream()\r\n                        .map(list -> list.stream())\r\n                        .collect(Collectors.toList());\r\n\r\nSystem.out.println(result);\r\n",
+      "metadata": {
+        "language": "java",
+        "id": "189efe68-f03a-4a81-91f9-2de3535a3176",
+        "executionSummary": {
+          "executionOrder": 25,
+          "success": true
+        }
+      },
+      "execution_count": 25,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "[Alice, Bod, Charlie, David]\r\n[java.util.stream.ReferencePipeline$Head@5c0369c4, java.util.stream.ReferencePipeline$Head@2be94b0f]\r\n"
+          },
+          "metadata": {},
+          "execution_count": 25
+        }
+      ]
+    },
+    {
+      "id": "e2d51024-f260-4603-bed7-f9b216529be1",
+      "cell_type": "markdown",
+      "source": "### What is the difference reduce() and collect()?\r\n\r\nreduce() is used to combine all elements of a stream into a single value.\r\n\r\nFor example, calculating sum, product, max, etc.\r\n\r\ncollect() is used to accumulate elements into a collection like a List, Set, or Map.\r\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "e2d51024-f260-4603-bed7-f9b216529be1"
+      }
+    },
+    {
+      "id": "322a88b6-a13b-4d7f-9952-211d75ba65e5",
+      "cell_type": "code",
+      "source": "int sum = list.stream()\r\n            .reduce(0, (a, b) -> a+b);\r\n\r\nIO.println(sum);",
+      "metadata": {
+        "language": "java",
+        "id": "322a88b6-a13b-4d7f-9952-211d75ba65e5",
+        "executionSummary": {
+          "executionOrder": 27,
+          "success": true
+        }
+      },
+      "execution_count": 27,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "21\r\n"
+          },
+          "metadata": {},
+          "execution_count": 27
+        }
+      ]
+    },
+    {
+      "id": "44712b8c-d045-4598-8321-f6fc74125165",
+      "cell_type": "code",
+      "source": "IO.println(list.stream().reduce(0, Integer::sum));\r\nIO.println(list.stream().collect(Collectors.summingInt(Integer::intValue)));\r\nIO.println(list.stream().mapToInt(Integer::intValue).sum());",
+      "metadata": {
+        "language": "java",
+        "id": "44712b8c-d045-4598-8321-f6fc74125165",
+        "executionSummary": {
+          "executionOrder": 32,
+          "success": true
+        }
+      },
+      "execution_count": 32,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "21\r\n21\r\n21\r\n"
+          },
+          "metadata": {},
+          "execution_count": 32
+        }
+      ]
+    },
+    {
+      "id": "7fbe140b-b41e-483d-9a72-dee0b2b4f2dc",
+      "cell_type": "markdown",
+      "source": "reduce(0, Integer::sum) combines all elements into a single value.\r\ncollect(Collectors.summingInt()) uses a collector specifically designed for summing.\r\nmapToInt().sum() converts the stream into a IntStream and calls the sum method on it.",
+      "metadata": {
+        "language": "markdown",
+        "id": "7fbe140b-b41e-483d-9a72-dee0b2b4f2dc"
+      }
+    }
+  ]
+}

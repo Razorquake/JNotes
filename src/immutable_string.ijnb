@@ -1,0 +1,77 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "826b268b-01b4-4170-aefd-edb72997ffb2",
+      "cell_type": "markdown",
+      "source": "## Why are Strings Immutable in Java\r\n\r\n- In Java, all objects are stored in heap space.\r\n- But Strings are stored in a special area in heap space, called String Constant/Literal Pool.",
+      "metadata": {
+        "language": "markdown",
+        "id": "826b268b-01b4-4170-aefd-edb72997ffb2"
+      }
+    },
+    {
+      "id": "41837026-9ae8-48e8-b487-dceb84aac606",
+      "cell_type": "code",
+      "source": "String name = \"John\"; // String literal stored in String Constant Pool\r\nSystem.out.println(name); // Output: John\r\nString name2 = \"John\"; // Reuses the same String literal from String Constant Pool\r\nString fullName = name + \" Doe\"; // This creates a new String object in heap space since Strings are immutable. \"Doe\" is also stored as a new String literal in the String Constant Pool.\r\nSystem.out.println(name == name2); // Output: true (both reference the same String literal in the pool)",
+      "metadata": {
+        "language": "java",
+        "id": "41837026-9ae8-48e8-b487-dceb84aac606",
+        "executionSummary": {
+          "executionOrder": 4,
+          "success": true
+        }
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "John\r\ntrue\r\n"
+          },
+          "metadata": {},
+          "execution_count": 4
+        }
+      ]
+    },
+    {
+      "id": "e49b73ae-eafb-4022-bb6f-0ed043c3844b",
+      "cell_type": "code",
+      "source": "name = \"Doe\"; // This creates a new String literal \"Doe\" in the String Constant Pool and name now references it instead of \"John\"\r\nSystem.out.println(name); // Output: Doe\r\nSystem.out.println(name == name2); // Output: false (name now references \"Doe\" while name2 still references \"John\")",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 5,
+          "success": true
+        }
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Doe\r\nfalse\r\n"
+          },
+          "metadata": {},
+          "execution_count": 5
+        }
+      ]
+    },
+    {
+      "id": "45779cbf-d3f0-4a6e-be25-c056f72b555d",
+      "cell_type": "code",
+      "source": "String city = new String(\"New York\"); // String object is stored in heap space as well as in String Constant Pool\r\ncity = new String(\"Los Angeles\"); // This creates a new String object in heap space and also a new String literal \"Los Angeles\" in the String Constant Pool\r\nSystem.out.println(city); // Output: Los Angeles\r\ncity = new String(\"New York\"); // This creates another new String object in heap space but does not create a new String literal in the String Constant Pool since \"New York\" already exists there",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}

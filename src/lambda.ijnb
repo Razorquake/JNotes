@@ -1,0 +1,39 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "735ec707-fbf8-4351-a23e-9cd7460e03a4",
+      "cell_type": "markdown",
+      "source": "# Functional Interface\r\n\r\nIt is an interface that contains exactly one abstract (unimplemented) method making it suitable for use with lamba expressions.\r\n\r\nNote: @FunctionalInterface ensures an Interface behaves lika a Functional Interface.\r\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "735ec707-fbf8-4351-a23e-9cd7460e03a4"
+      }
+    },
+    {
+      "id": "1aa3682c-3497-4357-98cc-d999c09a155e",
+      "cell_type": "markdown",
+      "source": "# Lambda Expression\r\n\r\nLambda expression are a concise way to represent an implementation of a functional interface using a short, readable syntax.\r\n\r\nThey are designed to reduce a lot of boiler plate code.",
+      "metadata": {
+        "language": "markdown",
+        "id": "1aa3682c-3497-4357-98cc-d999c09a155e"
+      }
+    },
+    {
+      "id": "f6024071-d011-47cb-8f91-7e9a8c5636d2",
+      "cell_type": "code",
+      "source": "",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "2f5fca7c-8497-4794-bd26-622ca1cd48c8",
+      "cell_type": "markdown",
+      "source": "## main() method\r\n\r\nmain() method is the one that runs when we start a Java program ",
+      "metadata": {
+        "language": "markdown",
+        "id": "2f5fca7c-8497-4794-bd26-622ca1cd48c8"
+      }
+    },
+    {
+      "id": "16d977d9-7bdc-4f45-b589-da518d7ce74b",
+      "cell_type": "code",
+      "source": "",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "1e901864-220e-4a9d-a9a4-08311b393c73",
+      "cell_type": "markdown",
+      "source": "# Optional Class",
+      "metadata": {
+        "language": "markdown",
+        "id": "1e901864-220e-4a9d-a9a4-08311b393c73"
+      }
+    },
+    {
+      "id": "bc9fd833-b6e2-4e42-b3e8-c7444a756bb5",
+      "cell_type": "markdown",
+      "source": "## What is Optional?\r\n\r\nOptional is a special class in Java that may or may not contain a value.\r\n\r\nIts main purpose is to help us reduce the chances of running into NPEs and make our code safer and more readable.",
+      "metadata": {
+        "language": "markdown",
+        "id": "bc9fd833-b6e2-4e42-b3e8-c7444a756bb5"
+      }
+    },
+    {
+      "id": "c89d5aad-2313-44de-8aa8-2c8b82b2edbb",
+      "cell_type": "markdown",
+      "source": "## How does Optional avoid NullPointerException(NPE)?",
+      "metadata": {
+        "language": "markdown",
+        "id": "c89d5aad-2313-44de-8aa8-2c8b82b2edbb"
+      }
+    },
+    {
+      "id": "bd7ec738-9741-4749-a27c-7a5501939cb1",
+      "cell_type": "code",
+      "source": "public class User {\r\n    private int id;\r\n    private String name;\r\n\r\n    public User(int id, String name) {\r\n        this.id = id;\r\n        this.name = name;\r\n    }\r\n\r\n    public int getId() {\r\n        return id;\r\n    }\r\n\r\n    public String getName() {\r\n        return name;\r\n    }\r\n\r\n    @Override\r\n    public String toString() {\r\n        return \"User{\" +\r\n                \"id=\" + id +\r\n                \", name='\" + name + '\\'' +\r\n                '}';\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "bd7ec738-9741-4749-a27c-7a5501939cb1",
+        "executionSummary": {
+          "executionOrder": 2,
+          "success": true
+        }
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 2
+        }
+      ]
+    },
+    {
+      "id": "9c6a0c4d-1cd2-46f9-a4ea-d4e85d56259f",
+      "cell_type": "code",
+      "source": "import java.util.*;\r\n\r\npublic class UserService {\r\n    private static final List<User> users = List.of(\r\n        new User(1, \"Alice\"),\r\n        new User(2, \"Bob\"),\r\n        new User(3, \"Charlie\")\r\n    );\r\n\r\n    public static Optional<User> findUserById(int id) {\r\n        return users.stream()\r\n                .filter(u -> u.getId() == id)\r\n                .findFirst();\r\n    }\r\n\r\n    public static User getUserById(int id) {\r\n        for(User user: users) {\r\n            if(user.getId()==id)\r\n                return user;\r\n        }\r\n        return null;\r\n    }\r\n\r\n    public static Optional<User> getOptById(int id) {\r\n        for(User user: users) {\r\n            if(user.getId()==id)\r\n                return Optional.of(user);\r\n        }\r\n        return Optional.empty();\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "9c6a0c4d-1cd2-46f9-a4ea-d4e85d56259f",
+        "executionSummary": {
+          "executionOrder": 17,
+          "success": true
+        }
+      },
+      "execution_count": 17,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 17
+        }
+      ]
+    },
+    {
+      "id": "0087dc16-f095-46f8-9d8a-b25517a89acd",
+      "cell_type": "markdown",
+      "source": "## Optional Methods\r\n\r\n### ifPresent()\r\nIt is an Optional Class's method which executes a given action only if the value is present. It takes a Consumer as a argument.\r\n\r\n### orElse()\r\nIt is an Optional class's method that returns the value if present, otherwise returns a default value.\r\n\r\n### orElseGet\r\nIt is an Optional class's method that return the value if present, otherwise calls a supplier to generate the default value.\r\n\r\n### orElseThrow\r\nIt is an Optional class's method that return the value if present, otherwise throws an exception.\r\n\r\n### ofNullable()\r\nIt is an Optional class's method which creates an Optional that holds the value if it's non-null, otherwise returns an empty Optional.\r\n\r\n### get()\r\nIt is an Optional class's method that return the value if present, otherwise throws an NoSuchElementException.\r\n\r\n### ifPresentOrElse()\r\nIt is an Optional Class's method which executes a given action only if the value is present, otherwise executes a Runnable to do some default action. It takes a Consumer and a Runnable as arguments.\r\n\r\n### isPresent()\r\nReturns true if value is present.\r\n\r\n### isEmpty()\r\nReturns true if value is not present.\r\n\r\n### of()\r\nReturns the optional of an object. Takes object as an argument.\r\n\r\n### empty()\r\nReturns an empty optional.\r\n\r\n\r\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "0087dc16-f095-46f8-9d8a-b25517a89acd"
+      }
+    },
+    {
+      "id": "b2d039d9-9e9e-4a81-9ce9-308cf7731370",
+      "cell_type": "code",
+      "source": "User user = UserService.getUserById(4);\r\n\r\ntry {\r\n    IO.println(user.getId());\r\n} catch(NullPointerException e) {\r\n    IO.println(e.getMessage());\r\n}\r\n\r\nOptional<User> opt = UserService.findUserById(4);\r\nIO.println(opt.isPresent());\r\nIO.println(opt.isEmpty());\r\ntry {\r\n    Optional.ofNullable(user);\r\n    IO.println(UserService.getOptById(3).get());\r\n    opt.ifPresentOrElse(user -> IO.println(user), ()-> IO.println(\"No\"));\r\n    IO.println(opt.orElse(new User(1, \"You\")));\r\n    IO.println(opt.orElseGet(() -> new User(1, \"You\")));\r\n    IO.println(opt.get().getId());\r\n    IO.println(opt.orElseThrow(() -> new NoSuchElementException(\"Hi\")));\r\n} catch(NoSuchElementException e) {\r\n    IO.println(e.getMessage());\r\n}\r\n",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 29,
+          "success": true
+        }
+      },
+      "execution_count": 29,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Cannot invoke \"REPL.$JShell$4B$User.getId()\" because \"REPL.$JShell$6.user\" is null\r\nfalse\r\ntrue\r\nUser{id=3, name='Charlie'}\r\nNo\r\nUser{id=1, name='You'}\r\nUser{id=1, name='You'}\r\nNo value present\r\n"
+          },
+          "metadata": {},
+          "execution_count": 29
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "21d221bd-de56-47be-ac10-ed9ac7999974",
+      "cell_type": "markdown",
+      "source": "# Date-Time API",
+      "metadata": {
+        "language": "markdown",
+        "id": "21d221bd-de56-47be-ac10-ed9ac7999974"
+      }
+    },
+    {
+      "id": "d6b0eb24-bd05-4c56-9fe9-d3ea233d0d32",
+      "cell_type": "code",
+      "source": "import java.time.*;",
+      "metadata": {
+        "language": "java",
+        "id": "d6b0eb24-bd05-4c56-9fe9-d3ea233d0d32",
+        "executionSummary": {
+          "executionOrder": 2,
+          "success": true
+        }
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 2
+        }
+      ]
+    },
+    {
+      "id": "6559ebbe-7185-4503-84b3-c981b01e65f9",
+      "cell_type": "markdown",
+      "source": "It was added to fix the shortcomings of the older classes like Date and Calendar.",
+      "metadata": {
+        "language": "markdown",
+        "id": "6559ebbe-7185-4503-84b3-c981b01e65f9"
+      }
+    },
+    {
+      "id": "9dc5010b-0d5d-4502-9d63-2dbd822e99a7",
+      "cell_type": "markdown",
+      "source": "### Old Date v/s New Date-Time API\r\n\r\n| Old Date | New Date-Time |\r\n| :--- | :--- |\r\n| Old Date classes were mutable. | New classes are immutable and thread-safe. |\r\n| Old Date classes had poor code design. | Introduced LocalDate, LocalTime & LocalDateTime. |\r\n| Handling TimeZone was difficult | Better handling with ZonedDateTime and ZoneId |\r\n\r\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "9dc5010b-0d5d-4502-9d63-2dbd822e99a7"
+      }
+    },
+    {
+      "id": "1e60d66e-fe9a-4147-883a-290fc96c5b61",
+      "cell_type": "code",
+      "source": "LocalDate date = LocalDate.now();\r\nLocalTime time = LocalTime.now();\r\nLocalDateTime dateTime = LocalDateTime.now();\r\nIO.println(date+\"\\n\"+time+\"\\n\"+dateTime)",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 5,
+          "success": true
+        }
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "2026-04-12\n14:01:38.186568500\n2026-04-12T14:01:38.216363500\r\n"
+          },
+          "metadata": {},
+          "execution_count": 5
+        }
+      ]
+    },
+    {
+      "id": "9b65c640-d4a0-48a8-80d3-fcb5f1b46bb5",
+      "cell_type": "code",
+      "source": "",
+      "metadata": {
+        "language": "java"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "e1e36715-5843-46a8-af96-d9ed05828d57",
+      "cell_type": "markdown",
+      "source": "Note: LocalDate, LocalTime and LocalDateTime are immutable ",
+      "metadata": {
+        "language": "markdown",
+        "id": "e1e36715-5843-46a8-af96-d9ed05828d57"
+      }
+    },
+    {
+      "id": "04adfbdc-2eb6-46b5-83a5-24ba40935f2e",
+      "cell_type": "code",
+      "source": "LocalDate ld = LocalDate.of(2025, 11, 3);\r\nld.minusDays(3);\r\nld.minusMonths(1);\r\nld.minusWeeks(2);\r\nld.minusYears(3);\r\nIO.println(ld);\r\nIO.println(ld.isAfter(LocalDate.now()));\r\nIO.println(ld.isBefore(LocalDate.now()));",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 23,
+          "success": true
+        }
+      },
+      "execution_count": 23,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "2025-11-03\r\nfalse\r\ntrue\r\n"
+          },
+          "metadata": {},
+          "execution_count": 23
+        }
+      ]
+    },
+    {
+      "id": "88558e31-604e-403a-b133-afe96c3d8954",
+      "cell_type": "code",
+      "source": "IO.println(\r\n    LocalDate.of(2025, 11, 3).minusDays(3)+\"\\n\"+\r\n    LocalTime.of(18, 25, 50)+\"\\n\"+\r\n    LocalDateTime.of(2025, 11, 3, 18, 25, 50)\r\n);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 10,
+          "success": true
+        }
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "2025-10-31\n18:25:50\n2025-11-03T18:25:50\r\n"
+          },
+          "metadata": {},
+          "execution_count": 10
+        }
+      ]
+    },
+    {
+      "id": "65d8d0b4-3f49-48cb-b5dd-73ec878888d0",
+      "cell_type": "code",
+      "source": "public int sum(int ...x) {\r\n    int total = 0;\r\n    for(int n: x){\r\n        total+=n;\r\n    }\r\n    return total;\r\n}\r\nIO.print(sum(1, 2, 3, 4)+\" \"+sum(5, 6, 7));",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 7,
+          "success": true
+        }
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "10 18"
+          },
+          "metadata": {},
+          "execution_count": 7
+        }
+      ]
+    },
+    {
+      "id": "2d5803db-117c-4203-8cf7-eb503342ad07",
+      "cell_type": "markdown",
+      "source": "### Duration vs Period\r\n\r\nDuration represents a time-based amount (hours, minutes, seconds)\r\n\r\nPeriod represents a date-based amount (years, months, days) \r\n\r\nDuration is compatible with LocalTime as well as LocalDateTime.\r\n\r\nPeriod is only compatible with LocalDate.",
+      "metadata": {
+        "language": "markdown",
+        "id": "2d5803db-117c-4203-8cf7-eb503342ad07"
+      }
+    },
+    {
+      "id": "1770532d-dc78-46e2-9d89-97b99bb18473",
+      "cell_type": "code",
+      "source": "Duration duration = Duration.between(LocalTime.of(18, 25, 50) , LocalTime.now());\r\nIO.println(duration.toSeconds());\r\n\r\nPeriod period = Period.between(ld, LocalDate.now());\r\nIO.println(period.getMonths());",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 25,
+          "success": true
+        }
+      },
+      "execution_count": 25,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "-40\r\n5\r\n"
+          },
+          "metadata": {},
+          "execution_count": 25
+        }
+      ]
+    },
+    {
+      "id": "8335faa8-3855-414e-b4ec-18892f713f65",
+      "cell_type": "markdown",
+      "source": "### ZonedDateTime\r\n\r\nIt represents a Date and Time along with a Time Zone.\r\n\r\nIt is used when you want to handle Date and Time across different Time Zones.",
+      "metadata": {
+        "language": "markdown",
+        "id": "8335faa8-3855-414e-b4ec-18892f713f65"
+      }
+    },
+    {
+      "id": "b1670eab-bd09-44c5-a250-cc7e2e2b0633",
+      "cell_type": "code",
+      "source": "ZonedDateTime zone = ZonedDateTime.now();\r\nIO.println(zone);\r\n\r\nZonedDateTime ukzone = ZonedDateTime.now(ZoneId.of(\"Europe/London\"));\r\nIO.println(ukzone);\r\n\r\nZonedDateTime usTime = ukzone.withZoneSameInstant(ZoneId.of(\"America/New_York\"));\r\nIO.println(usTime);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 28,
+          "success": true
+        }
+      },
+      "execution_count": 28,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "2026-04-13T18:31:51.527079700+05:30[Asia/Calcutta]\r\n2026-04-13T14:01:51.550211+01:00[Europe/London]\r\n2026-04-13T09:01:51.550211-04:00[America/New_York]\r\n"
+          },
+          "metadata": {},
+          "execution_count": 28
+        }
+      ]
+    }
+  ]
+}

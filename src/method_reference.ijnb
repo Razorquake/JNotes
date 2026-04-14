@@ -1,0 +1,253 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "6e94f2a1-0985-448d-be95-f8299aac884b",
+      "cell_type": "markdown",
+      "source": "# Method Reference\r\n\r\nIt's a shorter way to implement a Functional Interface.\r\n\r\nWe can make the syntax even more optimized than lambda using method references. (when eligible)",
+      "metadata": {
+        "language": "markdown",
+        "id": "6e94f2a1-0985-448d-be95-f8299aac884b"
+      }
+    },
+    {
+      "id": "3e1ff991-0442-4464-8d8a-25b42a760e9b",
+      "cell_type": "markdown",
+      "source": "## Requirements for Method Reference\r\n\r\n- Implementation must have a single statement(such that it can also be written without braces using lambda)\r\n- There should be some method call happening in that statement.",
+      "metadata": {
+        "language": "markdown",
+        "id": "3e1ff991-0442-4464-8d8a-25b42a760e9b"
+      }
+    },
+    {
+      "id": "af842a32-8e82-4b82-8896-5178c203004d",
+      "cell_type": "code",
+      "source": "@FunctionalInterface\r\npublic interface Calc {\r\n    int calc(int ...x);\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "af842a32-8e82-4b82-8896-5178c203004d",
+        "executionSummary": {
+          "executionOrder": 22,
+          "success": true
+        }
+      },
+      "execution_count": 22,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 22
+        }
+      ]
+    },
+    {
+      "id": "bbe1cdec-296d-490f-af0d-f927943aaff7",
+      "cell_type": "code",
+      "source": "class Maths {\r\n    static int add(int... n) {\r\n        int sum = 0;\r\n        for (int x : n) {\r\n            sum += x;\r\n        }\r\n        return sum;\r\n    }\r\n\r\n    int mult(int ...n) {\r\n        int prod = 1;\r\n        for (int x : n) {\r\n            prod *= x;\r\n        }\r\n        return prod;\r\n    }\r\n}\r\n",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 32,
+          "success": true
+        }
+      },
+      "execution_count": 32,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 32
+        }
+      ]
+    },
+    {
+      "id": "cc3620b7-0229-4bf4-962d-511254ea57eb",
+      "cell_type": "code",
+      "source": "Calc c1 = (n) -> {\r\n    int sum = 0;\r\n    for(int x : n){\r\n        sum +=x;\r\n    }\r\n    return sum;\r\n};\r\n\r\nMaths m = new Maths();\r\n\r\nCalc c2 = (n) -> {\r\n    \r\n    return Maths.add(n);\r\n    // return m.mult(n);\r\n};\r\n\r\nCalc c3 = Maths::add;\r\n\r\nCalc c4 = m::mult;",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 33,
+          "success": true
+        }
+      },
+      "execution_count": 33,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 33
+        }
+      ]
+    },
+    {
+      "id": "4fe95fe9-fa1e-4d48-aab6-c050fca3deb1",
+      "cell_type": "code",
+      "source": "IO.println(c1.calc(1, 2, 3));\r\nIO.println(c2.calc(1, 2, 3));\r\nIO.println(c3.calc(1, 2, 3));\r\nIO.println(c4.calc(1, 2, 3));",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 34,
+          "success": true
+        }
+      },
+      "execution_count": 34,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "6\r\n6\r\n6\r\n6\r\n"
+          },
+          "metadata": {},
+          "execution_count": 34
+        }
+      ]
+    },
+    {
+      "id": "d433aebe-cb1c-4b97-a7a7-fb7ec9b3143b",
+      "cell_type": "markdown",
+      "source": "## Types of Method Reference\r\n\r\n### Static Method Reference\r\nIt is used when we are calling a static method of a class directly, without creating an object.\r\n\r\nSyntax -> ClassName::staticMethodName\r\n### Instance Method Reference (of a Particular Object)\r\nIt is used when we are calling an instance method of some class usimg it's Object.\r\n\r\nSyntax -> objectName::instanceMethodName\r\n### Instance Method Reference (of a Arbitrary Object)\r\nIt is used when we are calling an instance method on an object that is passed as an argument.\r\n\r\nSyntax -> ClassName::instanceMethodName\r\n### Constructor Method Reference\r\nIt is used when we are calling a constructor to create a new object.\r\n\r\nSyntax -> ClassName::new",
+      "metadata": {
+        "language": "markdown",
+        "id": "d433aebe-cb1c-4b97-a7a7-fb7ec9b3143b"
+      }
+    },
+    {
+      "id": "d827470f-d5ab-4c27-847a-28a649f0f8bc",
+      "cell_type": "code",
+      "source": "@FunctionalInterface\r\npublic interface StringOpr {\r\n    int len(String str);\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 41,
+          "success": true
+        }
+      },
+      "execution_count": 41,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 41
+        }
+      ]
+    },
+    {
+      "id": "bdf5335d-3c10-4b0c-88cd-ad60389f568e",
+      "cell_type": "code",
+      "source": "StringOpr so1 = (str) -> {\r\n    return str.length();\r\n};\r\n\r\nStringOpr so2 = String::length;",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 45,
+          "success": true
+        }
+      },
+      "execution_count": 45,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 45
+        }
+      ]
+    },
+    {
+      "id": "8c477a02-40c0-4639-a9bd-c8230c501d58",
+      "cell_type": "code",
+      "source": "@FunctionalInterface\r\npublic interface Creator<T> {\r\n    T create(String str);\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 46,
+          "success": true
+        }
+      },
+      "execution_count": 46,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 46
+        }
+      ]
+    },
+    {
+      "id": "865c83b3-1eee-4924-97c1-611ec61ea112",
+      "cell_type": "code",
+      "source": "public class User {\r\n    String name;\r\n    User(String name) {\r\n        this.name = name;\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 52,
+          "success": true
+        }
+      },
+      "execution_count": 52,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 52
+        }
+      ]
+    },
+    {
+      "id": "c135d17f-7d70-492d-9b2b-4266135eb080",
+      "cell_type": "code",
+      "source": "public class Product {\r\n    String name;\r\n    Product(String name) {\r\n        this.name = name;\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 50,
+          "success": true
+        }
+      },
+      "execution_count": 50,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 50
+        }
+      ]
+    },
+    {
+      "id": "b4342a74-f9d3-4785-bbc7-a306d108274e",
+      "cell_type": "code",
+      "source": "Creator<User> c1 = name -> new User(name);\r\nCreator<User> c2 = User::new;\r\nCreator<Product> c3 = Product::new;\r\n\r\nIO.println(c3.create(\"Iphone\"));\r\nIO.print(c3.create(\"Xiomi\").name);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 58,
+          "success": true
+        }
+      },
+      "execution_count": 58,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "REPL.$JShell$32$Product@1e81f4dc\r\nXiomi"
+          },
+          "metadata": {},
+          "execution_count": 58
+        }
+      ]
+    }
+  ]
+}

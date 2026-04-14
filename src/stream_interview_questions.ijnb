@@ -1,0 +1,770 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "f89eb2a2-46ca-40a4-b943-4fe9a4d34f0b",
+      "cell_type": "markdown",
+      "source": "# Interview Questions",
+      "metadata": {
+        "language": "markdown",
+        "id": "f89eb2a2-46ca-40a4-b943-4fe9a4d34f0b"
+      }
+    },
+    {
+      "id": "c857c93f-f284-48c9-93b6-9059882d88ee",
+      "cell_type": "code",
+      "source": "import java.util.stream.*;",
+      "metadata": {
+        "language": "java",
+        "id": "c857c93f-f284-48c9-93b6-9059882d88ee",
+        "executionSummary": {
+          "executionOrder": 2,
+          "success": true
+        }
+      },
+      "execution_count": 2,
+      "outputs": []
+    },
+    {
+      "id": "f4e56403-7416-4bfd-95d3-48b4b287d31b",
+      "cell_type": "markdown",
+      "source": "### Given a list of integers, remove duplicates and sort them in descending order.",
+      "metadata": {
+        "language": "markdown",
+        "id": "f4e56403-7416-4bfd-95d3-48b4b287d31b"
+      }
+    },
+    {
+      "id": "0c470af0-850b-4c78-b320-150bb21a7058",
+      "cell_type": "markdown",
+      "source": "List<Integer> list = new ArrayList<>(Arrays.asList(5, 3, 1, 3, 2, 5, 4));",
+      "metadata": {
+        "language": "markdown",
+        "id": "0c470af0-850b-4c78-b320-150bb21a7058"
+      }
+    },
+    {
+      "id": "4ccf4b71-0ebf-4556-988e-01e7cb58d683",
+      "cell_type": "code",
+      "source": "List<Integer> list = new ArrayList<>(Arrays.asList(5, 3, 1, 3, 2, 5, 4));\r\n\r\nSystem.out.println(list.stream().distinct().sorted(Comparator.reverseOrder()).toList());",
+      "metadata": {
+        "language": "java",
+        "id": "4ccf4b71-0ebf-4556-988e-01e7cb58d683",
+        "executionSummary": {
+          "executionOrder": 1,
+          "success": true
+        }
+      },
+      "execution_count": 1,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "[5, 4, 3, 2, 1]\r\n"
+          },
+          "metadata": {},
+          "execution_count": 1
+        }
+      ]
+    },
+    {
+      "id": "2e3d46c2-fb4b-4ae4-ab60-43eec97e1f59",
+      "cell_type": "markdown",
+      "source": "### From a list of integers, find all the odd numbers and return their squares",
+      "metadata": {
+        "language": "markdown",
+        "id": "2e3d46c2-fb4b-4ae4-ab60-43eec97e1f59"
+      }
+    },
+    {
+      "id": "3348f2b9-1913-4205-a6d9-e27edc88d337",
+      "cell_type": "markdown",
+      "source": "List<Integer> list = List.of(1, 2, 3, 4, 5, 6);\r\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "3348f2b9-1913-4205-a6d9-e27edc88d337"
+      }
+    },
+    {
+      "id": "88770297-f604-417c-9c01-a46d943a7cc9",
+      "cell_type": "code",
+      "source": "List<Integer> list = List.of(1, 2, 3, 4, 5, 6);\r\n\r\nIO.println(\r\n    list.stream()\r\n        .filter(n -> n%2!=0).map(n -> n*n).toList()\r\n);",
+      "metadata": {
+        "language": "java",
+        "id": "88770297-f604-417c-9c01-a46d943a7cc9",
+        "executionSummary": {
+          "executionOrder": 3,
+          "success": true
+        }
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "[1, 9, 25]\r\n"
+          },
+          "metadata": {},
+          "execution_count": 3
+        }
+      ]
+    },
+    {
+      "id": "2d0b8b58-a057-472e-bc66-00f6d2b910fa",
+      "cell_type": "markdown",
+      "source": "### We have a List of Integers. Get 2nd and 3rd elements from it and return them in a List.\r\n\r\nList<Integer> list = List.of(10, 20, 30, 40, 50, 60);\r\n\r\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "2d0b8b58-a057-472e-bc66-00f6d2b910fa"
+      }
+    },
+    {
+      "id": "c61ed777-9666-4d0c-9db8-323bfe48df6e",
+      "cell_type": "code",
+      "source": "List<Integer> list = List.of(10, 20, 30, 40, 50, 60);\r\n\r\nIO.println(list\r\n    .stream()\r\n    .skip(1)\r\n    .limit(2)\r\n    .toList())\r\n",
+      "metadata": {
+        "language": "java",
+        "id": "c61ed777-9666-4d0c-9db8-323bfe48df6e",
+        "executionSummary": {
+          "executionOrder": 4,
+          "success": true
+        }
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "[20, 30]\r\n"
+          },
+          "metadata": {},
+          "execution_count": 4
+        }
+      ]
+    },
+    {
+      "id": "4f9dd2f6-12fb-491d-8167-1042b0e027d4",
+      "cell_type": "markdown",
+      "source": "### We have a List of Integers. Find the second highest number in a list.\r\n\r\nList<Integer> list = List.of(20, 10, 10, 45, 30, 45, 5, 20);",
+      "metadata": {
+        "language": "markdown",
+        "id": "4f9dd2f6-12fb-491d-8167-1042b0e027d4"
+      }
+    },
+    {
+      "id": "cc1c7af7-fce7-43fc-87f8-75f47e2117cd",
+      "cell_type": "code",
+      "source": "List<Integer> list = List.of(20, 10, 10, 45, 30, 45, 5, 20);\r\n\r\nlist\r\n    .stream()\r\n    .distinct()\r\n    .sorted(Comparator.reverseOrder())\r\n    .skip(1)\r\n    .findFirst()\r\n    .ifPresentOrElse(\r\n        //val->IO.println(val),\r\n        IO::println,\r\n        ()-> IO.println(\"No value is present\")\r\n    );",
+      "metadata": {
+        "language": "java",
+        "id": "cc1c7af7-fce7-43fc-87f8-75f47e2117cd",
+        "executionSummary": {
+          "executionOrder": 40,
+          "success": true
+        }
+      },
+      "execution_count": 40,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "30\r\n"
+          },
+          "metadata": {},
+          "execution_count": 40
+        }
+      ]
+    },
+    {
+      "id": "b41f03f4-6603-40d0-a735-77d9b82da53c",
+      "cell_type": "markdown",
+      "source": "### You have a List of Integers. Divide numbers into even and odd.\r\n\r\nList<Integer> list = List.of(1, 2, 3, 4, 5, 6);",
+      "metadata": {
+        "language": "markdown",
+        "id": "b41f03f4-6603-40d0-a735-77d9b82da53c"
+      }
+    },
+    {
+      "id": "9a690388-641a-4238-b053-079e079b98b7",
+      "cell_type": "code",
+      "source": "List<Integer> list = List.of(1, 2, 3, 4, 5, 6);\r\n\r\nIO.println(list.stream().collect(Collectors.partitioningBy(n -> n%2==0)));",
+      "metadata": {
+        "language": "java",
+        "id": "9a690388-641a-4238-b053-079e079b98b7",
+        "executionSummary": {
+          "executionOrder": 5,
+          "success": true
+        }
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "{false=[1, 3, 5], true=[2, 4, 6]}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 5
+        }
+      ]
+    },
+    {
+      "id": "587ebaac-2f07-4ff4-b1f7-78360136178b",
+      "cell_type": "markdown",
+      "source": "### You have a list of Strings.Find the longest string in a list\r\n\r\nList<Integer> list = List.of(\"Java\", \"SpringBoot\", \"API\");",
+      "metadata": {
+        "language": "markdown",
+        "id": "587ebaac-2f07-4ff4-b1f7-78360136178b"
+      }
+    },
+    {
+      "id": "fc33adfe-503b-4183-b686-efeb14c29884",
+      "cell_type": "code",
+      "source": "List<String> list = List.of(\"Java\", \"SpringBoot\", \"API\");\r\n\r\nlist\r\n    .stream()\r\n    .max(Comparator.comparingInt(\r\n        //n -> n.length()\r\n        String::length\r\n    ))\r\n    .ifPresentOrElse(\r\n        //n->IO.println(n), \r\n        IO::println,\r\n        //()->IO.println()\r\n        IO::println\r\n    );",
+      "metadata": {
+        "language": "java",
+        "id": "fc33adfe-503b-4183-b686-efeb14c29884",
+        "executionSummary": {
+          "executionOrder": 53,
+          "success": true
+        }
+      },
+      "execution_count": 53,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "SpringBoot\r\n"
+          },
+          "metadata": {},
+          "execution_count": 53
+        }
+      ]
+    },
+    {
+      "id": "82322975-fe71-4959-8ade-a0630b3d5f97",
+      "cell_type": "markdown",
+      "source": "### From a list of employees, find the first employee whose salary is greater than 50000.",
+      "metadata": {
+        "language": "markdown",
+        "id": "82322975-fe71-4959-8ade-a0630b3d5f97"
+      }
+    },
+    {
+      "id": "2857d0f0-cf86-4000-bb42-8eea74ee7492",
+      "cell_type": "code",
+      "source": "public class Employee {\r\n    String name;\r\n    String department;\r\n    int salary;\r\n\r\n    public Employee(String name, String department, int salary) {\r\n        this.name = name;\r\n        this.department = department;\r\n        this.salary = salary;\r\n    }\r\n\r\n    public String getName() {\r\n        return name;\r\n    }\r\n\r\n    public String getDepartment() {\r\n        return department;\r\n    }\r\n\r\n    public int getSalary() {\r\n        return salary;\r\n    }\r\n\r\n    @Override\r\n    public String toString() {\r\n        return \"Employee{\" +\r\n                \"name='\" + name + '\\'' +\r\n                \", department='\" + department + '\\'' +\r\n                \", salary=\" + salary +\r\n                '}';\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "2857d0f0-cf86-4000-bb42-8eea74ee7492",
+        "executionSummary": {
+          "executionOrder": 6,
+          "success": true
+        }
+      },
+      "execution_count": 6,
+      "outputs": []
+    },
+    {
+      "id": "1e13424e-b04d-49e5-b6bb-c6584747da68",
+      "cell_type": "code",
+      "source": "List<Employee> employees = List.of(\r\n    new Employee(\"Alice\", \"HR\", 45000),\r\n    new Employee(\"Bob\", \"Engineering\", 60000),\r\n    new Employee(\"Charlie\", \"Engineering\", 75000),\r\n    new Employee(\"David\", \"Marketing\", 52000),\r\n    new Employee(\"Eve\", \"Sales\", 48000),\r\n    new Employee(\"Frank\", \"Engineering\", 82000),\r\n    new Employee(\"Grace\", \"HR\", 54000),\r\n    new Employee(\"Heidi\", \"Sales\", 61000),\r\n    new Employee(\"Ivan\", \"Marketing\", 42000),\r\n    new Employee(\"Judy\", \"HR\", 60000),\r\n    new Employee(\"Kevin\", \"Engineering\", 75000),\r\n    new Employee(\"Linda\", \"Sales\", 48000)\r\n);",
+      "metadata": {
+        "language": "java",
+        "id": "1e13424e-b04d-49e5-b6bb-c6584747da68",
+        "executionSummary": {
+          "executionOrder": 7,
+          "success": true
+        }
+      },
+      "execution_count": 7,
+      "outputs": []
+    },
+    {
+      "id": "966de30c-64c5-4b69-94cb-f8f89da2b614",
+      "cell_type": "code",
+      "source": "employees.stream()\r\n    .filter(\r\n        e -> e.getSalary() > 50000\r\n    )\r\n    .findFirst()\r\n    .ifPresentOrElse(\r\n        //e -> IO.println(e),\r\n        IO::println, \r\n        () -> IO.println(\"No employee found\")\r\n    );",
+      "metadata": {
+        "language": "java",
+        "id": "966de30c-64c5-4b69-94cb-f8f89da2b614",
+        "executionSummary": {
+          "executionOrder": 45,
+          "success": true
+        }
+      },
+      "execution_count": 45,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Employee{name='Bob', department='Engineering', salary=60000}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 45
+        }
+      ]
+    },
+    {
+      "id": "b1ca1270-b1bb-45f2-b018-272b76d3c96c",
+      "cell_type": "markdown",
+      "source": "### Get the top 3 highest-paid employees",
+      "metadata": {
+        "language": "markdown",
+        "id": "b1ca1270-b1bb-45f2-b018-272b76d3c96c"
+      }
+    },
+    {
+      "id": "9efecde1-3dee-4e2c-ac2e-c10aafa7d2e7",
+      "cell_type": "code",
+      "source": "IO.println(employees.stream()\r\n    .sorted(Comparator.comparingInt(Employee::getSalary).reversed())\r\n    .limit(3)\r\n    .toList());",
+      "metadata": {
+        "language": "java",
+        "id": "9efecde1-3dee-4e2c-ac2e-c10aafa7d2e7",
+        "executionSummary": {
+          "executionOrder": 55,
+          "success": true
+        }
+      },
+      "execution_count": 55,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "[Employee{name='Frank', department='Engineering', salary=82000}, Employee{name='Charlie', department='Engineering', salary=75000}, Employee{name='Kevin', department='Engineering', salary=75000}]\r\n"
+          },
+          "metadata": {},
+          "execution_count": 55
+        }
+      ]
+    },
+    {
+      "id": "632dacb0-b800-42d2-82bb-29aa25d4022e",
+      "cell_type": "markdown",
+      "source": "### Sort by salary, then by name.",
+      "metadata": {
+        "language": "markdown",
+        "id": "632dacb0-b800-42d2-82bb-29aa25d4022e"
+      }
+    },
+    {
+      "id": "567c41dd-1c31-4ca5-b038-e1b25f97f0d1",
+      "cell_type": "code",
+      "source": "IO.println(\r\n    employees.stream()\r\n        .sorted(\r\n            Comparator.comparingInt(Employee::getSalary).\r\n            thenComparing(Employee::getName)\r\n        )\r\n        .toList()\r\n);",
+      "metadata": {
+        "language": "java",
+        "id": "567c41dd-1c31-4ca5-b038-e1b25f97f0d1",
+        "executionSummary": {
+          "executionOrder": 57,
+          "success": true
+        }
+      },
+      "execution_count": 57,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "[Employee{name='Ivan', department='Marketing', salary=42000}, Employee{name='Alice', department='HR', salary=45000}, Employee{name='Eve', department='Sales', salary=48000}, Employee{name='Linda', department='Sales', salary=48000}, Employee{name='David', department='Marketing', salary=52000}, Employee{name='Grace', department='HR', salary=54000}, Employee{name='Bob', department='Engineering', salary=60000}, Employee{name='Judy', department='HR', salary=60000}, Employee{name='Heidi', department='Sales', salary=61000}, Employee{name='Charlie', department='Engineering', salary=75000}, Employee{name='Kevin', department='Engineering', salary=75000}, Employee{name='Frank', department='Engineering', salary=82000}]\r\n"
+          },
+          "metadata": {},
+          "execution_count": 57
+        }
+      ]
+    },
+    {
+      "id": "69ffc79d-3011-4327-bd57-8762574ed5c6",
+      "cell_type": "markdown",
+      "source": "### From a list of Integer, find the frequency of each element in a list.\r\n\r\nList<Integer> list = List.of(3, 2, 3, 4, 4, 1, 2, 1, 1, 1, 5, 6, 5);",
+      "metadata": {
+        "language": "markdown",
+        "id": "69ffc79d-3011-4327-bd57-8762574ed5c6"
+      }
+    },
+    {
+      "id": "ac8db5a1-441c-496c-9842-bc60885d9877",
+      "cell_type": "code",
+      "source": "List<Integer> list = List.of(3, 2, 3, 4, 4, 1, 2, 1, 1, 1, 5, 6, 5);\r\n\r\nIO.println(list.stream().collect(Collectors.groupingBy(n -> n, Collectors.counting())));",
+      "metadata": {
+        "language": "java",
+        "id": "ac8db5a1-441c-496c-9842-bc60885d9877",
+        "executionSummary": {
+          "executionOrder": 27,
+          "success": true
+        }
+      },
+      "execution_count": 27,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "{1=4, 2=2, 3=2, 4=2, 5=2, 6=1}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 27
+        }
+      ]
+    },
+    {
+      "id": "d9c56033-ca2f-4dcd-9326-20fcf6398b33",
+      "cell_type": "markdown",
+      "source": "### Given a list of employees, count how many employees are in each department.",
+      "metadata": {
+        "language": "markdown",
+        "id": "d9c56033-ca2f-4dcd-9326-20fcf6398b33"
+      }
+    },
+    {
+      "id": "dca58e8d-729f-4663-9328-a43aa91973e1",
+      "cell_type": "code",
+      "source": "IO.println(\r\n    employees.stream()\r\n        .collect(\r\n            Collectors.groupingBy(\r\n                //employee -> employee.getDepartment(),\r\n                Employee::getDepartment,\r\n                Collectors.counting()\r\n            )\r\n        )\r\n);",
+      "metadata": {
+        "language": "java",
+        "id": "dca58e8d-729f-4663-9328-a43aa91973e1",
+        "executionSummary": {
+          "executionOrder": 50,
+          "success": true
+        }
+      },
+      "execution_count": 50,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "{Engineering=4, Sales=3, HR=3, Marketing=2}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 50
+        }
+      ]
+    },
+    {
+      "id": "08d02242-b7d3-4872-a021-07de05d760e9",
+      "cell_type": "markdown",
+      "source": "### Given a list of transactions, find total transaction amount per category.",
+      "metadata": {
+        "language": "markdown",
+        "id": "08d02242-b7d3-4872-a021-07de05d760e9"
+      }
+    },
+    {
+      "id": "247dc8b3-0072-49ca-992a-5cb390ecf98d",
+      "cell_type": "code",
+      "source": "class Transaction {\r\n    private String category;\r\n    private int amount;\r\n\r\n    public Transaction(\r\n        String category,\r\n        int amount\r\n    ) {\r\n        this.amount = amount;\r\n        this.category = category;\r\n    }\r\n\r\n    public String getCategory() {\r\n        return category;\r\n    }\r\n\r\n    public int getAmount() {\r\n        return amount;\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "247dc8b3-0072-49ca-992a-5cb390ecf98d",
+        "executionSummary": {
+          "executionOrder": 10,
+          "success": true
+        }
+      },
+      "execution_count": 10,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 10
+        }
+      ]
+    },
+    {
+      "id": "e0403859-8206-4909-9c1b-830a60f9ddd6",
+      "cell_type": "code",
+      "source": "List<Transaction> transactions = List.of(\r\n    new Transaction(\"Groceries\", 50),\r\n    new Transaction(\"Electronics\", 200),\r\n    new Transaction(\"Groceries\", 30),\r\n    new Transaction(\"Utilities\", 100),\r\n    new Transaction(\"Electronics\", 150),\r\n    new Transaction(\"Entertainment\", 80),\r\n    new Transaction(\"Utilities\", 120),\r\n    new Transaction(\"Groceries\", 20),\r\n    new Transaction(\"Entertainment\", 100),\r\n    new Transaction(\"Transport\", 40),\r\n    new Transaction(\"Transport\", 60),\r\n    new Transaction(\"Electronics\", 300)\r\n);",
+      "metadata": {
+        "language": "java",
+        "id": "e0403859-8206-4909-9c1b-830a60f9ddd6",
+        "executionSummary": {
+          "executionOrder": 11,
+          "success": true
+        }
+      },
+      "execution_count": 11,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {},
+          "metadata": {},
+          "execution_count": 11
+        }
+      ]
+    },
+    {
+      "id": "f5a7b3d2-4e1a-4c9b-8d7e-6f5a4b3c2d1e",
+      "cell_type": "code",
+      "source": "IO.println(\r\n    transactions.stream()\r\n        .collect(Collectors.groupingBy(Transaction::getCategory, Collectors.summingInt(Transaction::getAmount)))\r\n);",
+      "metadata": {
+        "language": "java",
+        "id": "f5a7b3d2-4e1a-4c9b-8d7e-6f5a4b3c2d1e",
+        "executionSummary": {
+          "executionOrder": 12,
+          "success": true
+        }
+      },
+      "execution_count": 12,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "{Utilities=220, Groceries=100, Entertainment=180, Electronics=650, Transport=100}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 12
+        }
+      ]
+    },
+    {
+      "id": "e887d3bd-40de-41bf-85b8-c2047bfa9c7c",
+      "cell_type": "markdown",
+      "source": "### Find the average salary of employees in each department.",
+      "metadata": {
+        "language": "markdown",
+        "id": "e887d3bd-40de-41bf-85b8-c2047bfa9c7c"
+      }
+    },
+    {
+      "id": "8ca9d3bb-b12c-416c-8dff-d8fbff86c431",
+      "cell_type": "code",
+      "source": "IO.println(\r\n    employees.stream()\r\n        .collect(\r\n            Collectors.groupingBy(Employee::getDepartment, Collectors.averagingDouble(Employee::getSalary))\r\n        )\r\n);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 13,
+          "success": true
+        }
+      },
+      "execution_count": 13,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "{Engineering=73000.0, Sales=52333.333333333336, HR=53000.0, Marketing=47000.0}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 13
+        }
+      ]
+    },
+    {
+      "id": "b700b5c1-e10a-483b-8b26-a9747a2fb48c",
+      "cell_type": "markdown",
+      "source": "### Find the highest paid employee in each department.",
+      "metadata": {
+        "language": "markdown",
+        "id": "b700b5c1-e10a-483b-8b26-a9747a2fb48c"
+      }
+    },
+    {
+      "id": "8d580dbc-c89d-4658-8ce2-261df7252515",
+      "cell_type": "code",
+      "source": "IO.println(\r\n    employees.stream()\r\n        .collect(\r\n            Collectors.groupingBy(\r\n                Employee::getDepartment, Collectors.maxBy(\r\n                    Comparator.comparingInt(Employee::getSalary)\r\n                )\r\n            )\r\n        )\r\n);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 14,
+          "success": true
+        }
+      },
+      "execution_count": 14,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "{Engineering=Optional[Employee{name='Frank', department='Engineering', salary=82000}], Sales=Optional[Employee{name='Heidi', department='Sales', salary=61000}], HR=Optional[Employee{name='Judy', department='HR', salary=60000}], Marketing=Optional[Employee{name='David', department='Marketing', salary=52000}]}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 14
+        }
+      ]
+    },
+    {
+      "id": "003cef4b-be51-44ee-b97a-411fe2e48007",
+      "cell_type": "markdown",
+      "source": "### Given a list of employees,convert the list into a comma-separated string of Employee names.",
+      "metadata": {
+        "language": "markdown",
+        "id": "003cef4b-be51-44ee-b97a-411fe2e48007"
+      }
+    },
+    {
+      "id": "bdd84a0d-13c5-4ab8-878a-b0bdb0db593a",
+      "cell_type": "code",
+      "source": "IO.println(\r\n    employees.stream()\r\n        .map(Employee::getName)\r\n        .collect(\r\n            Collectors.joining(\", \")\r\n        )\r\n);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 15,
+          "success": true
+        }
+      },
+      "execution_count": 15,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Alice, Bob, Charlie, David, Eve, Frank, Grace, Heidi, Ivan, Judy, Kevin, Linda\r\n"
+          },
+          "metadata": {},
+          "execution_count": 15
+        }
+      ]
+    },
+    {
+      "id": "fd4b294b-fc45-4ebf-9725-17315ca6ee3e",
+      "cell_type": "markdown",
+      "source": "### Given two lists, find common elements between them.",
+      "metadata": {
+        "language": "markdown",
+        "id": "fd4b294b-fc45-4ebf-9725-17315ca6ee3e"
+      }
+    },
+    {
+      "id": "25722348-c0d5-4cd3-a3a2-ec51fb6c9dce",
+      "cell_type": "code",
+      "source": "List<Integer> list1 = List.of(1, 2, 3, 4);\r\nList<Integer> list2 = List.of(3, 4, 5, 6);\r\n\r\nHashSet<Integer> set = new HashSet<>(list2);\r\nIO.println(\r\n    list1.stream()\r\n        .filter(\r\n            //num -> set.contains(num)\r\n            set::contains\r\n        )\r\n        .toList()\r\n);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 38,
+          "success": true
+        }
+      },
+      "execution_count": 38,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "[3, 4]\r\n"
+          },
+          "metadata": {},
+          "execution_count": 38
+        }
+      ]
+    },
+    {
+      "id": "8587db9d-b9b0-42d8-aa40-6f6a580ffdc2",
+      "cell_type": "markdown",
+      "source": "### You have a List of Lists. Convert it into a single List with all the elements. Remove duplicates if any.",
+      "metadata": {
+        "language": "markdown",
+        "id": "8587db9d-b9b0-42d8-aa40-6f6a580ffdc2"
+      }
+    },
+    {
+      "id": "5ce85a14-64d8-42cb-85d3-f7588c69aca6",
+      "cell_type": "code",
+      "source": "List<List<Integer>> listOfLists = List.of(\r\n    List.of(1, 2, 3, 4),\r\n    List.of(3, 4, 5, 6),\r\n    List.of(7, 8, 1, 2),\r\n    List.of(9, 10, 5, 6),\r\n    List.of(11, 12, 7, 8)\r\n);\r\n\r\nIO.println(\r\n    listOfLists.stream()\r\n        .flatMap(\r\n            //list -> list.stream()\r\n            List::stream\r\n        )\r\n        .distinct()\r\n        .toList()\r\n);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 52,
+          "success": true
+        }
+      },
+      "execution_count": 52,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]\r\n"
+          },
+          "metadata": {},
+          "execution_count": 52
+        }
+      ]
+    },
+    {
+      "id": "a402ff01-2507-4c5d-8cb0-a9d4ff154a54",
+      "cell_type": "markdown",
+      "source": "### Given a list of employees, print all employee names. Their order doesn't matter but the operation should be very fast.",
+      "metadata": {
+        "language": "markdown",
+        "id": "a402ff01-2507-4c5d-8cb0-a9d4ff154a54"
+      }
+    },
+    {
+      "id": "3f331be3-1a96-472f-b02b-ae37f96106c1",
+      "cell_type": "code",
+      "source": "employees.parallelStream()\r\n    .map(Employee::getName)\r\n    .forEach(\r\n        //name -> IO.println(name)\r\n        IO::println\r\n    );",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 36,
+          "success": true
+        }
+      },
+      "execution_count": 36,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Heidi\r\nDavid\r\nKevin\r\nGrace\r\nIvan\r\nBob\r\nCharlie\r\nAlice\r\nFrank\r\nEve\r\nLinda\r\nJudy\r\n"
+          },
+          "metadata": {},
+          "execution_count": 36
+        }
+      ]
+    },
+    {
+      "id": "9cfde5de-33d4-4445-8c84-ddc808459e47",
+      "cell_type": "code",
+      "source": "List<Integer> list = new ArrayList<>();\r\n\r\n// must throw exception because of non thread safe nature of list\r\nIntStream.range(1, 1000)\r\n        .parallel()\r\n        .forEach(\r\n                //ele -> list.add(ele)\r\n                list::add\r\n        );\r\n\r\nIO.println(list);\r\n\r\n// Run this right after your snippet in the notebook:\r\nSystem.out.println(\"Expected size: 1000\");\r\nSystem.out.println(\"Actual size: \" + list.size()); \r\n\r\n// You might also find nulls:\r\nlong nullCount = list.stream().filter(Objects::isNull).count();\r\nSystem.out.println(\"Null elements: \" + nullCount);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 37,
+          "success": true
+        }
+      },
+      "execution_count": 37,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "[656, 657, 658, 659, 660, 661, 662, 663, 664, 665, 666, 667, 668, 669, 670, 671, 672, 673, 674, 675, 676, 677, 327, 328, 329, 330, 331, 332, 333, 334, 335, 678, 336, 337, 679, 338, 680, 339, 681, 340, 682, 341, 683, 342, 684, 685, 686, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 640, 359, 641, 360, 642, 361, 643, 362, 644, 363, 645, 646, 370, 648, 649, 373, 650, 374, 651, 652, 653, 654, 655, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 625, 626, 627, 628, 283, 629, 284, 630, 285, 632, 286, 633, 287, 634, 635, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 636, 265, 266, 638, 267, 639, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 718, 719, 720, 721, 722, 723, 724, 725, 726, 727, 728, 729, 730, 731, 732, 733, 734, 735, 736, 737, 738, 739, 740, 741, 742, 743, 744, 745, 746, 747, 748, 749, 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 712, 713, 714, 715, 716, 717, 687, 688, 689, 690, 691, 692, 693, 694, 695, 696, 697, 698, 699, 700, 701, 577, 578, 579, 580, 581, 582, 583, 584, 585, 586, 587, 588, 589, 590, 591, 592, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 468, 469, 470, 471, 472, 563, 474, 475, 564, 476, 565, 477, 566, 478, 567, 479, 568, 480, 569, 481, 570, 482, 571, 483, 572, 573, 574, 575, 576, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 609, 610, 611, 612, 613, 390, 614, 615, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 618, 404, 619, 405, 620, 621, 622, 623, 624, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607, 608, 906, 907, 908, 909, 910, 911, 912, 157, 914, 915, 916, 161, 918, 919, 920, 165, 166, 167, 168, 169, 170, 531, 532, 533, 534, 535, 173, 536, 537, 175, 538, 176, 539, 177, 540, 178, 922, 180, 924, 925, 926, 545, 183, 184, 185, 186, 140, 141, 142, 143, 144, 145, 546, 146, 547, 147, 548, 148, 549, 149, 550, 150, 927, 552, 152, 930, 154, 155, 933, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 559, 245, 560, 246, 561, 247, 248, 249, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 934, 935, 936, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 890, 512, 513, 514, 893, 894, 895, 896, 897, 898, 899, 900, 901, 902, 903, 904, 905, 875, 876, 78, 877, 878, 80, 879, 880, 82, 881, 83, 882, 84, 883, 85, 86, 885, 886, 887, 888, 90, 91, 92, 93, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 968, 969, 970, 971, 972, 94, 974, 95, 975, 829, 976, 830, 977, 978, 979, 99, 980, 100, 101, 835, 983, 836, 103, 837, 104, 838, 105, 839, 106, 984, 107, 841, 108, 842, 987, 988, 989, 990, 991, 992, 993, 994, 995, 996, 997, 998, 999, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 812, 953, 813, 954, 955, 815, 956, 816, 957, 958, 959, 819, 960, 48, 961, 821, 50, 51, 964, 965, 824, 966, 53, 967, 54, 826, 55, 56, 57, 58, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 859, 860, 861, 862, 863, 864, 865, 866, 867, 16, 868, 17, 869, 18, 870, 19, 871, 20, 872, 21, 873, 22, 874, 23, 24, 782, 25, 783, 26, 784, 27, 785, 786, 787, 788, 789, 844, 790, 845, 791, 792, 793, 848, 795, 3, 850, 4, 851, 797, 798, 799, 800, 801, 802, 857, 803, 804, 805, 806, 807, 808, 809, 810, 811, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775, 776, 777, 778, 779, 780, 750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 760, 761, 762, 763, 764]\r\nExpected size: 1000\r\nActual size: 871\r\nNull elements: 0\r\n"
+          },
+          "metadata": {},
+          "execution_count": 37
+        }
+      ]
+    },
+    {
+      "id": "cfab7ba2-daa4-4031-82ed-95755eb01a13",
+      "cell_type": "markdown",
+      "source": "### Compute total combined salary of all the employees. Operation should be very fast.\r\n",
+      "metadata": {
+        "language": "markdown",
+        "id": "cfab7ba2-daa4-4031-82ed-95755eb01a13"
+      }
+    },
+    {
+      "id": "97e5a897-6785-4df5-a00c-f53ffb7287b7",
+      "cell_type": "code",
+      "source": "IO.println(\r\n    employees.parallelStream()\r\n        .map(Employee::getSalary)\r\n        .reduce(0, Integer::sum)\r\n);",
+      "metadata": {
+        "language": "java",
+        "executionSummary": {
+          "executionOrder": 32,
+          "success": true
+        }
+      },
+      "execution_count": 32,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "702000\r\n"
+          },
+          "metadata": {},
+          "execution_count": 32
+        }
+      ]
+    }
+  ]
+}

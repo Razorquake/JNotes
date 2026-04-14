@@ -1,0 +1,209 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 5,
+  "metadata": {
+    "language_info": {
+      "name": "java"
+    }
+  },
+  "cells": [
+    {
+      "id": "5ef67223-9e5d-47ca-8768-8e9293b7ea95",
+      "cell_type": "markdown",
+      "source": "## Comparator vs Comparable\r\n\r\n- Both are interfaces that allow you to define the logic for comparing two objects.\r\n- But both of them have their own distinct way of achieving this.\r\n- If used both at a same time, Comparator is given precedence.",
+      "metadata": {
+        "language": "markdown",
+        "id": "5ef67223-9e5d-47ca-8768-8e9293b7ea95"
+      }
+    },
+    {
+      "id": "e441170e-f4ed-40a0-8632-4387c6d6bc02",
+      "cell_type": "markdown",
+      "source": "### Comparator",
+      "metadata": {
+        "language": "markdown",
+        "id": "e441170e-f4ed-40a0-8632-4387c6d6bc02"
+      }
+    },
+    {
+      "id": "b2ee3a63-fe60-4450-b001-6e69e7aa338b",
+      "cell_type": "code",
+      "source": "class Employee {\r\n    private String name;\r\n    private int id;\r\n    private int age;\r\n\r\n    public Employee(String name, int id, int age) {\r\n        this.name = name;\r\n        this.id = id;\r\n        this.age = age;\r\n    }\r\n\r\n    public String getName() {\r\n        return name;\r\n    }\r\n\r\n    public int getId() {\r\n        return id;\r\n    }\r\n\r\n    public int getAge() {\r\n        return age;\r\n    }\r\n\r\n    @Override\r\n    public String toString() {\r\n        return \"Employee{\" +\r\n                \"name='\" + name + '\\'' +\r\n                \", id=\" + id +\r\n                \", age=\" + age +\r\n                '}';\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "b2ee3a63-fe60-4450-b001-6e69e7aa338b",
+        "executionSummary": {
+          "executionOrder": 1,
+          "success": true
+        }
+      },
+      "execution_count": 1,
+      "outputs": []
+    },
+    {
+      "id": "e90c989a-cc35-484a-b328-4602a34c0f9e",
+      "cell_type": "code",
+      "source": "List<Employee> employees = new ArrayList<>();\r\nemployees.add(new Employee(\"Alice\", 1, 30));\r\nemployees.add(new Employee(\"Bob\", 2, 25));\r\nemployees.add(new Employee(\"Charlie\", 3, 35));\r\nemployees.add(new Employee(\"David\", 4, 28));\r\nemployees.add(new Employee(\"Eve\", 5, 32));",
+      "metadata": {
+        "language": "java",
+        "id": "e90c989a-cc35-484a-b328-4602a34c0f9e",
+        "executionSummary": {
+          "executionOrder": 2,
+          "success": true
+        }
+      },
+      "execution_count": 2,
+      "outputs": []
+    },
+    {
+      "id": "19cf047b-8f1a-4f61-9803-8338de73ec62",
+      "cell_type": "code",
+      "source": "for (Employee employee : employees) {\r\n    System.out.println(employee);\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "19cf047b-8f1a-4f61-9803-8338de73ec62",
+        "executionSummary": {
+          "executionOrder": 3,
+          "success": true
+        }
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Employee{name='Alice', id=1, age=30}\r\nEmployee{name='Bob', id=2, age=25}\r\nEmployee{name='Charlie', id=3, age=35}\r\nEmployee{name='David', id=4, age=28}\r\nEmployee{name='Eve', id=5, age=32}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 3
+        }
+      ]
+    },
+    {
+      "id": "38ab49b8-cd6f-47d3-b7cf-6ab5071fda1e",
+      "cell_type": "code",
+      "source": "Collections.sort(employees, new Comparator<Employee>() {\r\n    @Override\r\n    public int compare(Employee e1, Employee e2) {\r\n        return Integer.compare(e1.getAge(), e2.getAge());\r\n    }\r\n});\r\nfor (Employee employee : employees) {\r\n    System.out.println(employee);\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "38ab49b8-cd6f-47d3-b7cf-6ab5071fda1e",
+        "executionSummary": {
+          "executionOrder": 4,
+          "success": true
+        }
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Employee{name='Bob', id=2, age=25}\r\nEmployee{name='David', id=4, age=28}\r\nEmployee{name='Alice', id=1, age=30}\r\nEmployee{name='Eve', id=5, age=32}\r\nEmployee{name='Charlie', id=3, age=35}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 4
+        }
+      ]
+    },
+    {
+      "id": "2c381019-258d-45e5-b40d-144d196ac69b",
+      "cell_type": "markdown",
+      "source": "### Comparable",
+      "metadata": {
+        "language": "markdown",
+        "id": "2c381019-258d-45e5-b40d-144d196ac69b"
+      }
+    },
+    {
+      "id": "5882f52f-ee26-4cb0-a480-7ffd2ea87036",
+      "cell_type": "code",
+      "source": "class Employee implements Comparable<Employee> {\r\n    private String name;\r\n    private int id;\r\n    private int age;\r\n\r\n    public Employee(String name, int id, int age) {\r\n        this.name = name;\r\n        this.id = id;\r\n        this.age = age;\r\n    }\r\n\r\n    public String getName() {\r\n        return name;\r\n    }\r\n\r\n    public int getId() {\r\n        return id;\r\n    }\r\n\r\n    public int getAge() {\r\n        return age;\r\n    }\r\n\r\n    @Override\r\n    public String toString() {\r\n        return \"Employee{\" +\r\n                \"name='\" + name + '\\'' +\r\n                \", id=\" + id +\r\n                \", age=\" + age +\r\n                '}';\r\n    }\r\n\r\n    @Override\r\n    public int compareTo(Employee other) {\r\n        return Integer.compare(this.age, other.age);\r\n    }\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "5882f52f-ee26-4cb0-a480-7ffd2ea87036",
+        "executionSummary": {
+          "executionOrder": 5,
+          "success": true
+        }
+      },
+      "execution_count": 5,
+      "outputs": []
+    },
+    {
+      "id": "c107c94b-670a-460d-b059-8f1631fdacd0",
+      "cell_type": "code",
+      "source": "List<Employee> employees = new ArrayList<>();\r\nemployees.add(new Employee(\"Alice\", 1, 30));\r\nemployees.add(new Employee(\"Bob\", 2, 25));\r\nemployees.add(new Employee(\"Charlie\", 3, 35));\r\nemployees.add(new Employee(\"David\", 4, 28));\r\nemployees.add(new Employee(\"Eve\", 5, 32));",
+      "metadata": {
+        "language": "java",
+        "id": "c107c94b-670a-460d-b059-8f1631fdacd0",
+        "executionSummary": {
+          "executionOrder": 6,
+          "success": true
+        }
+      },
+      "execution_count": 6,
+      "outputs": []
+    },
+    {
+      "id": "a68d5bd1-069f-45e5-91b2-648bbb943f10",
+      "cell_type": "code",
+      "source": "for (Employee employee : employees) {\r\n    System.out.println(employee);\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "a68d5bd1-069f-45e5-91b2-648bbb943f10",
+        "executionSummary": {
+          "executionOrder": 7,
+          "success": true
+        }
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Employee{name='Alice', id=1, age=30}\r\nEmployee{name='Bob', id=2, age=25}\r\nEmployee{name='Charlie', id=3, age=35}\r\nEmployee{name='David', id=4, age=28}\r\nEmployee{name='Eve', id=5, age=32}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 7
+        }
+      ]
+    },
+    {
+      "id": "ae59c731-b456-4c9c-9374-8bbca7789041",
+      "cell_type": "code",
+      "source": "Collections.sort(employees);",
+      "metadata": {
+        "language": "java",
+        "id": "ae59c731-b456-4c9c-9374-8bbca7789041",
+        "executionSummary": {
+          "executionOrder": 8,
+          "success": true
+        }
+      },
+      "execution_count": 8,
+      "outputs": []
+    },
+    {
+      "id": "0e30429c-0b30-40b5-b92f-9989c62440ac",
+      "cell_type": "code",
+      "source": "for (Employee employee : employees) {\r\n    System.out.println(employee);\r\n}",
+      "metadata": {
+        "language": "java",
+        "id": "0e30429c-0b30-40b5-b92f-9989c62440ac",
+        "executionSummary": {
+          "executionOrder": 9,
+          "success": true
+        }
+      },
+      "execution_count": 9,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": "Employee{name='Bob', id=2, age=25}\r\nEmployee{name='David', id=4, age=28}\r\nEmployee{name='Alice', id=1, age=30}\r\nEmployee{name='Eve', id=5, age=32}\r\nEmployee{name='Charlie', id=3, age=35}\r\n"
+          },
+          "metadata": {},
+          "execution_count": 9
+        }
+      ]
+    }
+  ]
+}
